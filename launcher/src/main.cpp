@@ -13,6 +13,7 @@
 #include "bindings.h"
 #include "controls_map.h"
 #include "crash_report.h"
+#include "install_report.h"
 #include "installer.h"
 #include "memcard_io.h"
 #include "i18n.h"
@@ -125,11 +126,37 @@ void open_folder(const fs::path& dir) {
     ShellExecuteW(nullptr, L"open", dir.wstring().c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }
 
-// Abre la plantilla "Reportar un problema" del repo en el navegador.
-void open_bug_report() {
-    ShellExecuteW(nullptr, L"open",
-                  L"https://github.com/MatiasSeb/Syphon-Filtered-Recomp/issues/new?template=bug_report.yml",
-                  nullptr, nullptr, SW_SHOWNORMAL);
+// "v0.3.0" como lo pide el formulario de issues ("" si no hay VERSION).
+std::string report_version(const std::string& v) {
+    if (v.empty() || v[0] == 'v') return v;
+    return "v" + v;
+}
+
+// Abre la plantilla "Reportar un problema" del repo en el navegador, con los campos que
+// vengan en la URL ya llenos (bug_report_url).
+void open_bug_report(const std::string& url) {
+    const int n = MultiByteToWideChar(CP_UTF8, 0, url.c_str(), (int)url.size(), nullptr, 0);
+    std::wstring w(n, L'\0');
+    MultiByteToWideChar(CP_UTF8, 0, url.c_str(), (int)url.size(), w.data(), n);
+    ShellExecuteW(nullptr, L"open", w.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+}
+
+fs::path env_path_w(const wchar_t* name) {
+    wchar_t buf[MAX_PATH * 2];
+    const DWORD n = GetEnvironmentVariableW(name, buf, (DWORD)std::size(buf));
+    return (n > 0 && n < std::size(buf)) ? fs::path(buf) : fs::path();
+}
+
+// Final de un archivo de texto (los últimos max_bytes), para el reporte de instalación.
+std::string read_tail(const fs::path& p, size_t max_bytes) {
+    std::ifstream f(p, std::ios::binary | std::ios::ate);
+    if (!f) return {};
+    const std::streamoff size = f.tellg();
+    const std::streamoff from = size > (std::streamoff)max_bytes ? size - (std::streamoff)max_bytes : 0;
+    f.seekg(from);
+    std::string out((size_t)(size - from), '\0');
+    f.read(out.data(), (std::streamsize)out.size());
+    return out;
 }
 #endif
 
@@ -312,12 +339,13 @@ int main(int, char**) {
     const fs::path state_file = exe_dir / "collection_state.ini";
     CrashInfo crash;               // último error de un juego, para la pantalla de error
     int crash_game = -1;           // juego del error en pantalla, -1 = ninguna
+    std::string app_version;       // del archivo VERSION, para los reportes
     if (loaded) {
+        app_version = tl::trim(tl::read_first_line(collection.root / "VERSION"));
         load_state(state_file, collection);
         set_lang(lang_from_setting(collection.lang));
         if (collection.check_updates) {
-            const std::string ver = tl::read_first_line(collection.root / "VERSION");
-            start_update_check("MatiasSeb/Syphon-Filtered-Recomp", tl::trim(ver));
+            start_update_check("MatiasSeb/Syphon-Filtered-Recomp", app_version);
         }
         for (auto& g : collection.games) refresh_game(collection, g);   // discos del jugador
         settle_sessions(collection);
@@ -891,9 +919,10 @@ int main(int, char**) {
             ImGui::SameLine();
 #ifdef _WIN32
             if (ImGui::Button(T("Reportar en GitHub"), ImVec2(240 * ui, btn_h))) {
-                SDL_SetClipboardText(crash.summary().c_str());
-                notify(T("Reporte copiado: pégalo en el formulario que se abrió"));
-                open_bug_report();
+                const std::string rep = hide_user_dir(crash.summary(), path_to_utf8(env_path_w(L"USERPROFILE")));
+                SDL_SetClipboardText(rep.c_str());
+                notify(T("El reporte ya va en el formulario (y quedó copiado por si acaso)"));
+                open_bug_report(bug_report_url("", report_version(app_version), rep));
             }
             ImGui::SameLine();
             if (ImGui::Button(T("Abrir carpeta"), ImVec2(200 * ui, btn_h)))
@@ -977,13 +1006,40 @@ int main(int, char**) {
                     ImGui::SameLine();
                 }
 #ifdef _WIN32
-                if (!st.ok && ImGui::Button(T("Ver log"), ImVec2(160 * ui, btn_h)))
-                    ShellExecuteW(nullptr, L"open", utf8_to_path(st.log_file).wstring().c_str(), nullptr,
-                                  nullptr, SW_SHOWNORMAL);
-                if (!st.ok) ImGui::SameLine();
-                if (!st.ok && ImGui::Button(T("Reportar en GitHub"), ImVec2(240 * ui, btn_h)))
-                    open_bug_report();
-                if (!st.ok) ImGui::SameLine();
+                if (!st.ok) {
+                    // Reporte con el error y el final de install.log: lo que hace falta para
+                    // entender la falla sin pedirle el archivo al jugador.
+                    auto report = [&] {
+                        InstallReport r;
+                        const std::string user = path_to_utf8(env_path_w(L"USERPROFILE"));
+                        r.version = app_version;
+                        r.game = g.title;
+                        r.step = st.step >= 0 && st.step < Installer::kStepCount ? kSteps[st.step] : "";
+                        r.error = hide_user_dir(st.error, user);
+                        r.detail = hide_user_dir(st.detail, user);
+                        r.exit_code = st.exit_code;
+                        r.folder = hide_user_dir(path_to_utf8(g.project), user);
+                        for (auto& l : last_lines(read_tail(utf8_to_path(st.log_file), 64 * 1024), 60))
+                            r.log_lines.push_back(hide_user_dir(l, user));
+                        return r.text();
+                    };
+                    if (ImGui::Button(T("Ver log"), ImVec2(160 * ui, btn_h)))
+                        ShellExecuteW(nullptr, L"open", utf8_to_path(st.log_file).wstring().c_str(), nullptr,
+                                      nullptr, SW_SHOWNORMAL);
+                    ImGui::SameLine();
+                    if (ImGui::Button(T("Copiar reporte"), ImVec2(220 * ui, btn_h))) {
+                        SDL_SetClipboardText(report().c_str());
+                        notify(T("Reporte copiado: pégalo donde pidas ayuda"));
+                    }
+                    ImGui::SameLine();
+                    if (ImGui::Button(T("Reportar en GitHub"), ImVec2(240 * ui, btn_h))) {
+                        const std::string rep = report();
+                        SDL_SetClipboardText(rep.c_str());
+                        notify(T("El reporte ya va en el formulario (y quedó copiado por si acaso)"));
+                        open_bug_report(bug_report_url(kInstallerGameOption, report_version(app_version), rep));
+                    }
+                    ImGui::SameLine();
+                }
 #endif
                 if (ImGui::Button(T("Volver a la biblioteca"), ImVec2(260 * ui, btn_h))) {
                     refresh_game(collection, g);

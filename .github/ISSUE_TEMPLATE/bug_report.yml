@@ -42,12 +42,12 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: Reporte de error / Crash report
+      label: Reporte de error o log de instalación / Crash report or install log
       description: |
-        Si el juego se cayó, el launcher muestra una pantalla de error: aprieta **Copiar reporte** y pégalo aquí.
-        Si falló la instalación, pega el final de `games\sfN\install.log`.
-        If the game crashed, the launcher shows an error screen: click **Copiar reporte** (Copy report) and paste it here.
-        If the install failed, paste the end of `games\sfN\install.log`.
+        Si llegaste aquí con **Reportar en GitHub** desde el launcher, este campo ya viene lleno: déjalo así.
+        Si no, aprieta **Copiar reporte** en la pantalla de error y pégalo aquí. Si falló la instalación, también puedes arrastrar aquí `games\sfN\install.log`.
+        If you came here with **Reportar en GitHub** (Report on GitHub) from the launcher, this field is already filled in: leave it as is.
+        If not, click **Copiar reporte** (Copy report) on the error screen and paste it here. If the install failed, you can also drag `games\sfN\install.log` here.
       render: text
   - type: input
     id: system
@@ -58,7 +58,7 @@ body:
     id: settings
     attributes:
       label: Opciones que cambiaste / Settings you changed
-      description: Preset de gráficos, renderizador, pantalla ancha, interpolación, mods… Si no tocaste nada, déjalo vacío. / Graphics preset, renderer, widescreen, interpolation, mods… Leave empty if you changed nothing.
+      description: Preset de gráficos, renderizador, pantalla ancha, interpolación, mods… Si no tocaste nada, déjalo vacío. Los logs van en «Reporte de error», no aquí. / Graphics preset, renderer, widescreen, interpolation, mods… Leave empty if you changed nothing. Logs go in "Crash report or install log", not here.
   - type: checkboxes
     id: checks
     attributes:
