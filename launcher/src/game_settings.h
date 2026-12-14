@@ -46,6 +46,7 @@ struct MouseSettings {
     float aim_yaw = 1.0f;         // aim_yaw_sensitivity
     float aim_pitch = 1.0f;       // aim_pitch_sensitivity
     bool invert_y = false;
+    float accel = 0.0f;           // acceleration (0..1): curva opcional para trackpad
     // Botón de PS1 de cada botón del mouse ([controller.mouse_buttons] en game.toml),
     // en el orden de kMouseButtonNames. El que tenga "l1" es el que apunta.
     std::string buttons[5] = {"square", "l1", "select", "circle", "triangle"};

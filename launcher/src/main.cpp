@@ -1639,6 +1639,12 @@ int main(int, char**) {
                 ch |= set_slider_float(T("Apuntar (vertical)"), nullptr, &m.aim_pitch, 0.10f, 3.0f, "%.2f");
                 ch |= set_check(T("Invertir eje Y"), T("Al apuntar, mover el mouse hacia arriba mira "
                                 "hacia abajo."), &m.invert_y);
+                ch |= set_slider_float(T("Aceleración (trackpad)"),
+                                       T("0 = apagada, 1:1 exacto (recomendado con mouse). Con trackpad, "
+                                         "los movimientos lentos siguen 1:1 y los rápidos giran más, hasta "
+                                         "el doble con 0.50 y el triple con 1.00. Los juegos instalados "
+                                         "antes necesitan reinstalarse para tenerla."),
+                                       &m.accel, 0.0f, 1.0f, "%.2f");
                 group_heading(T("Botones del mouse"));
                 {
                     const char* const kTargetLabels[kMouseTargetCount] = {

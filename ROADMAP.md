@@ -40,7 +40,7 @@ de que funcione.
 - Saltar diálogos con una tecla (necesita investigar cómo los avanza cada juego).
 
 **Mouse y teclado**
-- [ ] Curva de aceleración opcional para trackpad.
+- [x] Curva de aceleración opcional para trackpad (Mouse → Aceleración, apagada por defecto). Falta probarla con un trackpad real.
 
 **Gráficos y audio**
 - [ ] Revisar `texture_lod`, `anisotropic_filtering` y `dithering` del runtime.

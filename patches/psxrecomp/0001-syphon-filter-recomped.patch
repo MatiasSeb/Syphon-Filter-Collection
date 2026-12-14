@@ -1,8 +1,20 @@
 diff --git a/recompiler/src/config_loader.cpp b/recompiler/src/config_loader.cpp
-index 668d22e9f..678d0160f 100644
+index 668d22e9f..efdd479ce 100644
 --- a/recompiler/src/config_loader.cpp
 +++ b/recompiler/src/config_loader.cpp
-@@ -907,15 +907,71 @@ static RuntimeConfig parse_runtime_block(const toml::value& cfg, const fs::path&
+@@ -903,19 +903,83 @@ static RuntimeConfig parse_runtime_block(const toml::value& cfg, const fs::path&
+                 sensitivity("aim_pitch_sensitivity", 1.0);
+             if (mc.contains("invert_y"))
+                 rt.controller_mouse_invert_y = toml::find<bool>(mc, "invert_y");
++            if (mc.contains("acceleration")) {
++                const double accel = toml::find<double>(mc, "acceleration");
++                if (accel < 0.0 || accel > 1.0)
++                    throw std::runtime_error(fmt::format(
++                        "[controller.mouse_camera] acceleration out of range (0..1): {}",
++                        accel));
++                rt.controller_mouse_acceleration = accel;
++            }
+ 
              if (rt.controller_mouse_camera_enabled &&
                  (!rt.controller_mouse_camera_facing_site ||
                   !rt.controller_mouse_camera_facing_expected ||
@@ -78,7 +90,7 @@ index 668d22e9f..678d0160f 100644
      }
  
      return rt;
-@@ -2465,6 +2521,14 @@ UserSettings load_user_settings(const fs::path& path) {
+@@ -2465,6 +2529,14 @@ UserSettings load_user_settings(const fs::path& path) {
              if (d > 1.0) d = 1.0;
              s.scanline_strength = d; s.has_scanline_strength = true;
          });
@@ -93,7 +105,7 @@ index 668d22e9f..678d0160f 100644
          if (v.contains("auto_skip_fmv")) try_get([&]{
              s.auto_skip_fmv = toml::find<bool>(v, "auto_skip_fmv"); s.has_auto_skip_fmv = true;
          });
-@@ -2809,6 +2873,10 @@ bool save_user_settings(const fs::path& path, const UserSettings& s) {
+@@ -2809,6 +2881,10 @@ bool save_user_settings(const fs::path& path, const UserSettings& s) {
          f << "scanlines         = " << (s.scanlines ? "true" : "false") << "\n";
      if (s.has_scanline_strength)
          f << "scanline_strength = " << s.scanline_strength << "\n";
@@ -105,13 +117,14 @@ index 668d22e9f..678d0160f 100644
          f << "auto_skip_fmv     = " << (s.auto_skip_fmv ? "true" : "false") << "\n";
      /* turbo_loads is deliberately NOT written back: it is deprecated and no
 diff --git a/recompiler/src/config_loader.h b/recompiler/src/config_loader.h
-index bdb0b142f..755332f42 100644
+index bdb0b142f..52181ee41 100644
 --- a/recompiler/src/config_loader.h
 +++ b/recompiler/src/config_loader.h
-@@ -676,6 +676,22 @@ struct RuntimeConfig {
+@@ -676,6 +676,23 @@ struct RuntimeConfig {
      double                controller_mouse_aim_yaw_sensitivity = 1.0;
      double                controller_mouse_aim_pitch_sensitivity = 1.0;
      bool                  controller_mouse_invert_y = false;
++    double                controller_mouse_acceleration = 0.0;   // 0..1, 0 = off
 +    // [controller.mouse_wheel]: wheel notches -> short PS1 button presses,
 +    // optionally inside a held modifier (see mouse_pad_adapter.h). Masks use
 +    // the PS1 pad bit layout (select = bit 0 ... square = bit 15).
@@ -131,7 +144,7 @@ index bdb0b142f..755332f42 100644
  
  };
  
-@@ -1264,6 +1280,10 @@ struct UserSettings {
+@@ -1264,6 +1281,10 @@ struct UserSettings {
      // 0..1; the launcher ABI carries it as an integer percent.
      bool has_scanlines         = false; bool   scanlines         = false;
      bool has_scanline_strength = false; double scanline_strength = 0.5;
@@ -236,6 +249,23 @@ index 844ecc08e..4b159d867 100644
  /* Live GP0 draw adapter: derives page_x/page_y/depth from the PS1 texpage word
   * and applies the same deterministic residency/CLUT/UV match above. This keeps
   * the renderer's texpage interpretation in the focused unit-test surface. */
+diff --git a/runtime/include/mouse_camera.h b/runtime/include/mouse_camera.h
+index 010851e84..bc4a61462 100644
+--- a/runtime/include/mouse_camera.h
++++ b/runtime/include/mouse_camera.h
+@@ -29,6 +29,12 @@ typedef struct PsxMouseCameraConfig {
+     double aim_yaw_sensitivity;
+     double aim_pitch_sensitivity;
+     int invert_y;
++    /* Optional acceleration for trackpads, 0..1 (0 = off, pure 1:1). The
++     * per-frame motion is multiplied by 1 + acceleration * min(speed / 32, 2),
++     * where speed is the length of the frame's motion in counts: slow, precise
++     * moves stay 1:1 and fast swipes turn up to 1 + 2 * acceleration times as
++     * far. */
++    double acceleration;
+ } PsxMouseCameraConfig;
+ 
+ void psx_mouse_camera_configure(const PsxMouseCameraConfig* config);
 diff --git a/runtime/include/mouse_pad_adapter.h b/runtime/include/mouse_pad_adapter.h
 index c96ba54ae..5df2d9de8 100644
 --- a/runtime/include/mouse_pad_adapter.h
@@ -1001,7 +1031,7 @@ index 519c8f57d..25a529255 100644
       * Decoding LUI/ADDIU here skipped its instruction fetches and effects,
       * charged data reads instead, and assumed every vector used that encoding.
 diff --git a/runtime/src/main.cpp b/runtime/src/main.cpp
-index 9d7649a3f..429207e14 100644
+index 9d7649a3f..c7f8e6707 100644
 --- a/runtime/src/main.cpp
 +++ b/runtime/src/main.cpp
 @@ -2338,6 +2338,11 @@ static bool pick_runtime_file(const char* title, const char* filter,
@@ -1186,7 +1216,16 @@ index 9d7649a3f..429207e14 100644
              PsxMouseCameraConfig mouse_camera{};
              mouse_camera.enabled =
                  gc.runtime.controller_mouse_camera_enabled ? 1 : 0;
-@@ -13955,6 +14034,8 @@ int main(int argc, char** argv) {
+@@ -13546,6 +13625,8 @@ int main(int argc, char** argv) {
+                 gc.runtime.controller_mouse_aim_pitch_sensitivity;
+             mouse_camera.invert_y =
+                 gc.runtime.controller_mouse_invert_y ? 1 : 0;
++            mouse_camera.acceleration =
++                gc.runtime.controller_mouse_acceleration;
+             psx_mouse_camera_configure(&mouse_camera);
+             g_mouse_camera_enabled = mouse_camera.enabled;
+             if (g_mouse_pad_enabled) {
+@@ -13955,6 +14036,8 @@ int main(int argc, char** argv) {
          if (us.has_scanlines)      g_video_scanlines = us.scanlines;
          if (us.has_scanline_strength)
              g_video_scanline_strength = (float)us.scanline_strength;
@@ -1195,7 +1234,7 @@ index 9d7649a3f..429207e14 100644
          if (us.has_auto_skip_fmv)  g_auto_skip_fmv   = us.auto_skip_fmv ? 1 : 0;
          /* turbo_loads is deliberately NOT restored from settings.toml. It is a
           * write-only latch: the launcher stopped drawing a Turbo loads row when
-@@ -16461,6 +16542,7 @@ session_reboot:
+@@ -16461,6 +16544,7 @@ session_reboot:
           * is the key the slot files already use. Single-disc titles pass 0 and
           * keep their existing filenames untouched. */
          savestate_set_disc_scope(game_discs.size() > 1 ? selected_disc_index : 0);
@@ -1204,10 +1243,36 @@ index 9d7649a3f..429207e14 100644
                              memory_get_bios_checksum(), game_entry_pc,
                              bios_token, openbios_ws);
 diff --git a/runtime/src/mouse_camera.c b/runtime/src/mouse_camera.c
-index 9dc234bdf..dccb889f6 100644
+index 9dc234bdf..45bad3e89 100644
 --- a/runtime/src/mouse_camera.c
 +++ b/runtime/src/mouse_camera.c
-@@ -96,11 +96,53 @@ void psx_mouse_camera_hook(CPUState* cpu, uint32_t site) {
+@@ -27,6 +27,17 @@ static int is_ram_pointer(uint32_t value) {
+     return value != 0u && (value & 0x1FFFFFFFu) < 0x00200000u;
+ }
+ 
++/* Gain for this frame's motion (see PsxMouseCameraConfig.acceleration). */
++static double accel_gain(int dx, int dy) {
++    double a = s_config.acceleration, speed, k;
++    if (!(a > 0.0)) return 1.0;
++    if (a > 1.0) a = 1.0;
++    speed = sqrt((double)dx * dx + (double)dy * dy);
++    k = speed / 32.0;
++    if (k > 2.0) k = 2.0;
++    return 1.0 + a * k;
++}
++
+ static int scaled(int value, double sensitivity, int limit) {
+     const double result = (double)value * sensitivity;
+     const long rounded = lround(result);
+@@ -88,6 +99,7 @@ void psx_mouse_camera_reset(void) {
+ void psx_mouse_camera_hook(CPUState* cpu, uint32_t site) {
+     uint32_t player, player_state, wrapper, owner, base, controller;
+     int yaw, pitch;
++    double gain;
+     if (!cpu || !s_config.enabled || site != s_config.facing_site) return;
+     ++s_stats.hook_calls;
+ 
+@@ -96,11 +108,54 @@ void psx_mouse_camera_hook(CPUState* cpu, uint32_t site) {
          psx_mouse_camera_reset();
          return;
      }
@@ -1232,9 +1297,10 @@ index 9dc234bdf..dccb889f6 100644
 +            return;
 +        }
 +        if (s_config.invert_y) s_pending_y = -s_pending_y;
-+        yaw = scaled(s_pending_x, s_aiming ? s_config.aim_yaw_sensitivity
-+                                           : s_config.chase_yaw_sensitivity, 256);
-+        pitch = s_aiming ? scaled(s_pending_y, s_config.aim_pitch_sensitivity, 96) : 0;
++        gain = accel_gain(s_pending_x, s_pending_y);
++        yaw = scaled(s_pending_x, gain * (s_aiming ? s_config.aim_yaw_sensitivity
++                                                   : s_config.chase_yaw_sensitivity), 256);
++        pitch = s_aiming ? scaled(s_pending_y, gain * s_config.aim_pitch_sensitivity, 96) : 0;
 +        s_stats.last_yaw = yaw;
 +        s_stats.last_pitch = pitch;
 +        if (s_aiming) {
@@ -1262,6 +1328,30 @@ index 9dc234bdf..dccb889f6 100644
      player = cpu->read_word(s_config.player_pointer_addr);
      player_state = player ? cpu->read_word(player + s_config.player_state_offset) : 0u;
      wrapper = player_state ? cpu->read_word(player_state + s_config.wrapper_offset) : 0u;
+@@ -121,9 +176,10 @@ void psx_mouse_camera_hook(CPUState* cpu, uint32_t site) {
+ 
+     if (!s_pending_x && !s_pending_y) return;
+     if (s_config.invert_y) s_pending_y = -s_pending_y;
++    gain = accel_gain(s_pending_x, s_pending_y);
+     if (s_aiming) {
+-        yaw = scaled(s_pending_x, s_config.aim_yaw_sensitivity, 256);
+-        pitch = scaled(s_pending_y, s_config.aim_pitch_sensitivity, 96);
++        yaw = scaled(s_pending_x, gain * s_config.aim_yaw_sensitivity, 256);
++        pitch = scaled(s_pending_y, gain * s_config.aim_pitch_sensitivity, 96);
+         s_stats.last_yaw = yaw;
+         s_stats.last_pitch = pitch;
+         cpu->write_word(controller + s_config.vector_x_offset,
+@@ -133,8 +189,8 @@ void psx_mouse_camera_hook(CPUState* cpu, uint32_t site) {
+                         (uint32_t)(pitch * 4096));
+         ++s_stats.applied_aim;
+     } else {
+-        yaw = scaled(s_pending_x, s_config.chase_yaw_sensitivity, 256);
+-        pitch = scaled(s_pending_y, s_config.chase_pitch_sensitivity, 96);
++        yaw = scaled(s_pending_x, gain * s_config.chase_yaw_sensitivity, 256);
++        pitch = scaled(s_pending_y, gain * s_config.chase_pitch_sensitivity, 96);
+         s_stats.last_yaw = yaw;
+         s_stats.last_pitch = pitch;
+         if (yaw) {
 diff --git a/runtime/src/mouse_pad_adapter.c b/runtime/src/mouse_pad_adapter.c
 index 1e8bc849c..fbb8b8bed 100644
 --- a/runtime/src/mouse_pad_adapter.c
@@ -1461,10 +1551,10 @@ index 8347b46ad..db86c6c35 100644
 +
  #endif /* PSX_PNG_WRITE_H */
 diff --git a/runtime/tests/test_mouse_camera.c b/runtime/tests/test_mouse_camera.c
-index 4bf71d6ac..3c6082348 100644
+index 4bf71d6ac..f4822429b 100644
 --- a/runtime/tests/test_mouse_camera.c
 +++ b/runtime/tests/test_mouse_camera.c
-@@ -97,5 +97,52 @@ int main(void) {
+@@ -97,5 +97,90 @@ int main(void) {
      assert(stats.rejected_word == 1);
      assert(stats.last_yaw == -6);
      assert(stats.last_pitch == 5);
@@ -1514,6 +1604,44 @@ index 4bf71d6ac..3c6082348 100644
 +        assert(stats.rejected_owner == 1);
 +        assert(stats.applied_aim == 2);
 +        assert(stats.applied_chase == 1);
++    }
++
++    /* Trackpad acceleration: off by default (exact 1:1 above); slow moves
++     * stay 1:1, fast ones are boosted, capped at 1 + 2 * acceleration. */
++    {
++        PsxMouseCameraConfig accel = config;
++        accel.application_state_addr = 0u;
++        accel.player_pointer_addr = 0u;
++        accel.chase_yaw_sensitivity = 1.0;
++        accel.acceleration = 0.5;
++        memset(ram, 0, sizeof(ram));
++        write_word(accel.facing_site, accel.facing_expected);
++        cpu.gpr[18] = 0x80006000u;
++        psx_mouse_camera_configure(&accel);
++        psx_mouse_camera_set_focus(1);
++
++        /* 4 counts: gain 1 + 0.5 * 4/32 = 1.0625 -> 4.25 -> 4 (1:1). */
++        psx_mouse_camera_add_motion(4, 0);
++        psx_mouse_camera_hook(&cpu, accel.facing_site);
++        assert((int32_t)read_word(0x800060CCu) == 4 * 4096);
++
++        /* 32 counts: gain 1.5 -> 48. */
++        psx_mouse_camera_add_motion(32, 0);
++        psx_mouse_camera_hook(&cpu, accel.facing_site);
++        assert((int32_t)read_word(0x800060CCu) == 48 * 4096);
++
++        /* 100 counts: gain capped at 2.0 -> 200. */
++        psx_mouse_camera_add_motion(-100, 0);
++        psx_mouse_camera_hook(&cpu, accel.facing_site);
++        assert((int32_t)read_word(0x800060CCu) == -200 * 4096);
++
++        /* Out-of-range values are clamped to 1. */
++        accel.acceleration = 5.0;
++        psx_mouse_camera_configure(&accel);
++        psx_mouse_camera_set_focus(1);
++        psx_mouse_camera_add_motion(32, 0);
++        psx_mouse_camera_hook(&cpu, accel.facing_site);
++        assert((int32_t)read_word(0x800060CCu) == 64 * 4096);
 +    }
      return 0;
  }

@@ -19,6 +19,8 @@ compilar cualquier juego).
 | `runtime/src/hd_texture_dump.cpp`, `runtime/include/hd_texture_dump.h`, `runtime/src/hd_texture_pack.cpp`, `runtime/include/hd_texture_pack.h`, `runtime/src/gpu.c`, `runtime/src/gpu_render.c`, `runtime/src/gpu_gl_renderer.c`, `runtime/src/png_write.h`, `runtime/runtime.cmake` | Volcado y reemplazo de texturas para hacer packs HD: con `PSXRECOMP_HD_TEXTURE_DUMP=<carpeta>` cada textura dibujada se guarda una vez como `<hash>-<paleta>.png` (las claves que lee `hd_texture_pack`). Apagado sin la variable. Con `PSXRECOMP_HD_TEXTURE_ROOT=<carpeta>` el renderer OpenGL (`runtime/src/gpu_gl_renderer.c`) dibuja los PNG del pack: toma el color del pack y deja la transparencia y la semitransparencia de la textura original. Sin la variable no hace nada |
 | `runtime/src/gpu_gl_renderer.c`, `runtime/include/gpu_gl_renderer.h`, `runtime/src/main.cpp`, `recompiler/src/config_loader.*` | Filtro CRT: `[video] crt_curvature` y `crt_mask` (0..1) en settings.toml → curvatura de pantalla y máscara de fósforo en el shader de presentación de OpenGL. 0 = apagado |
 
+| `runtime/src/mouse_camera.c`, `runtime/include/mouse_camera.h`, `runtime/src/main.cpp`, `recompiler/src/config_loader.*`, `runtime/tests/test_mouse_camera.c` | Aceleración opcional para trackpad: `[controller.mouse_camera] acceleration` (0..1, 0 = apagada). El movimiento de cada cuadro se multiplica por `1 + acceleration * min(velocidad / 32, 2)`: lo lento sigue 1:1 y lo rápido gira hasta `1 + 2 * acceleration` veces más |
+
 Son fixes genéricos: la idea es ofrecerlos upstream (docs/ARQUITECTURA.md, decisión 7) y borrar
 el parche cuando el fork los tenga.
 
