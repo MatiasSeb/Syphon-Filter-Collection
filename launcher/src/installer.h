@@ -31,6 +31,8 @@ public:
         float pct = 0;               // 0..1 total
         std::string message;         // fase actual, legible
         std::string error;
+        std::string detail;          // último error que informó psxrecomp_cli (o el sistema)
+        int exit_code = 0;           // código del paso que falló
         std::vector<std::string> log_tail;
         std::string log_file;
     };
@@ -48,6 +50,12 @@ private:
     int run_process(const std::wstring& cmd, const std::wstring& cwd, int step);
     bool ensure_toolchain();
     bool link_framework(const Collection& c, const GameEntry& g);
+    void note_failure(int rc);
+    void log_environment(const Collection& c, const GameEntry& g, const std::vector<std::string>& discs);
+    std::string detail_suffix();
+
+    // psxrecomp_cli.py: EXIT_VERIFY, el disco no calza con prepare_disc.known_* de game.toml.
+    static constexpr int kExitVerify = 3;
 
     std::mutex m_;
     State s_;
@@ -57,6 +65,7 @@ private:
     std::wstring path_prefix_;       // bin del toolchain + python, para los hijos
     std::wstring python_;
     std::wstring tc_root_;
+    std::string last_error_;         // mensaje del último evento "error" del CLI
 };
 
 // Escribe en [game] de game.toml los discos del jugador (disc = "..." o discs = [...]).

@@ -44,6 +44,11 @@ if(SFC_BUILD_TESTS)
     target_compile_features(test_players PRIVATE cxx_std_20)   # como el launcher (u8string)
     add_test(NAME players COMMAND test_players)
 
+    # Reporte de una instalación fallida: final del log, usuario tapado, URL del formulario.
+    add_executable(test_install_report tests/test_install_report.cpp launcher/src/install_report.cpp)
+    target_include_directories(test_install_report PRIVATE launcher/src)
+    add_test(NAME install_report COMMAND test_install_report)
+
     # Aviso de versión nueva: comparar versiones y leer la respuesta de GitHub (sin red).
     add_executable(test_update_check tests/test_update_check.cpp launcher/src/update_check.cpp)
     target_include_directories(test_update_check PRIVATE launcher/src)

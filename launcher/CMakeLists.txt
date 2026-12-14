@@ -45,6 +45,7 @@ add_executable(SyphonFilterRecomped WIN32
     src/installer.cpp
     src/controls_map.cpp
     src/crash_report.cpp
+    src/install_report.cpp
     src/memcard_io.cpp
     src/savestates.cpp
     src/i18n.cpp

@@ -2,8 +2,10 @@
 #include "i18n.h"
 
 #include "game_settings.h"
+#include "install_report.h"
 #include "toml_lite.h"
 
+#include <cctype>
 #include <chrono>
 #include <cstdio>
 #include <fstream>
@@ -47,6 +49,16 @@ fs::path env_path(const wchar_t* name) {
     wchar_t buf[MAX_PATH * 2];
     const DWORD n = GetEnvironmentVariableW(name, buf, (DWORD)std::size(buf));
     return (n > 0 && n < std::size(buf)) ? fs::path(buf) : fs::path();
+}
+
+// Sistema de archivos de la unidad de una carpeta ("NTFS", "FAT32", "exFAT"...), o "".
+std::string volume_fs(const fs::path& dir) {
+    wchar_t root[MAX_PATH], name[MAX_PATH + 1];
+    if (!GetVolumePathNameW(dir.wstring().c_str(), root, MAX_PATH)) return {};
+    if (!GetVolumeInformationW(root, nullptr, 0, nullptr, nullptr, nullptr, name, MAX_PATH + 1)) return {};
+    std::string out;
+    for (const wchar_t* p = name; *p; ++p) out += (char)(*p < 128 ? *p : '?');
+    return out;
 }
 #endif
 
@@ -257,7 +269,11 @@ int Installer::run_process(const std::wstring& cmd, const std::wstring& cwd, int
         std::lock_guard<std::mutex> lk(m_);
         child_ = pi.hProcess;
     }
-    std::string pending;
+    {
+        std::lock_guard<std::mutex> lk(m_);
+        last_error_.clear();
+    }
+    std::string pending, last_json_msg;
     char buf[4096];
     DWORD n = 0;
     while (ReadFile(rd, buf, sizeof buf, &n, nullptr) && n > 0) {
@@ -274,15 +290,24 @@ int Installer::run_process(const std::wstring& cmd, const std::wstring& cwd, int
                 json_str(line, "message", msg);
                 json_str(line, "phase", phase);
                 json_num(line, "pct", pct);
+                last_json_msg = msg;
                 if (ev == "phase") {
                     set_phase(step, pct >= 0 ? (float)pct : 0.0f, msg.empty() ? phase : msg);
                     log("[" + phase + "] " + msg);
+                } else if (ev == "error") {
+                    // El motivo real de la falla: va al mensaje de error y al reporte.
+                    {
+                        std::lock_guard<std::mutex> lk(m_);
+                        last_error_ = msg;
+                    }
+                    log("ERROR: " + msg);
                 } else if (!msg.empty()) {
                     log(msg);
                 } else {
                     log(line);
                 }
-            } else {
+            } else if (line.empty() || line != last_json_msg) {
+                // El CLI repite sus mensajes en stderr (mismo tubo): no duplicar el log.
                 log(line);
             }
         }
@@ -412,13 +437,75 @@ bool Installer::link_framework(const Collection& c, const GameEntry& g) {
         const fs::path sys = env_path(L"SystemRoot") / "System32";
         const int rc = run_process(q(sys / "cmd.exe") + L" /c mklink /J " + q(link) + L" " + q(target), L"",
                                    kGenerate);
-        if (rc != 0) return false;
+        if (rc != 0) {
+            const std::string fsname = volume_fs(g.project);
+            std::lock_guard<std::mutex> lk(m_);
+            s_.exit_code = rc;
+            if (!fsname.empty() && fsname != "NTFS" && fsname != "ReFS") {
+                s_.detail = "mklink /J: la unidad es " + fsname;
+                s_.error = T("La carpeta del juego está en una unidad ") + fsname +
+                           T(", y la instalación necesita una unidad NTFS (como el disco C:). Mueve la carpeta "
+                             "completa a una unidad NTFS e instala de nuevo.");
+            } else {
+                s_.detail = "mklink /J " + path_to_utf8(link) + " -> " + path_to_utf8(target) +
+                            " (código " + std::to_string(rc) + ")";
+            }
+            return false;
+        }
     }
     return true;
 }
 #else
 bool Installer::link_framework(const Collection&, const GameEntry&) { return true; }
 #endif
+
+#ifdef _WIN32
+// Primeras líneas de install.log: lo que más ayuda a entender una falla en otra PC.
+void Installer::log_environment(const Collection& c, const GameEntry& g, const std::vector<std::string>& discs) {
+    const std::string user = path_to_utf8(env_path(L"USERPROFILE"));
+    auto shown = [&](const fs::path& p) { return hide_user_dir(path_to_utf8(p), user); };
+    std::ifstream vf(c.root / "VERSION");
+    std::string ver;
+    std::getline(vf, ver);
+    log("Syphon Filter Recomped " + ver + " - instalando " + g.title);
+    const std::string folder = shown(c.root);
+    log("Carpeta: " + folder + " (" + std::to_string(path_to_utf8(c.root).size()) + " caracteres)");
+    const std::string fsname = volume_fs(c.root);
+    ULARGE_INTEGER free_b{};
+    std::string free_txt = "?";
+    if (GetDiskFreeSpaceExW(c.root.wstring().c_str(), &free_b, nullptr, nullptr)) {
+        char gb[32];
+        std::snprintf(gb, sizeof gb, "%.1f GB", (double)free_b.QuadPart / (1024.0 * 1024 * 1024));
+        free_txt = gb;
+    }
+    log("Unidad: " + (fsname.empty() ? std::string("?") : fsname) + ", libre " + free_txt);
+    std::string lower = path_to_utf8(c.root);
+    for (char& ch : lower) ch = (char)std::tolower((unsigned char)ch);
+    if (lower.find("onedrive") != std::string::npos)
+        log("Aviso: la carpeta está dentro de OneDrive; si la instalación falla, muévela fuera (por ejemplo a C:\\Juegos).");
+    for (const auto& d : discs) {
+        std::error_code ec;
+        const fs::path dp = utf8_to_path(d);
+        log("Disco: " + shown(dp) + (fs::exists(dp, ec) ? "" : " (no existe)"));
+    }
+}
+#endif
+
+// Guarda el código y el último error que dio el CLI para el mensaje y el reporte.
+void Installer::note_failure(int rc) {
+    std::lock_guard<std::mutex> lk(m_);
+    s_.exit_code = rc;
+    if (!last_error_.empty()) s_.detail = last_error_;
+}
+
+// ": <motivo>." si el CLI dijo por qué falló, o ". Revisa el log." si no.
+std::string Installer::detail_suffix() {
+    std::lock_guard<std::mutex> lk(m_);
+    if (last_error_.empty()) return T(". Revisa el log.");
+    std::string d = last_error_;
+    if (d.size() > 300) d = d.substr(0, 297) + "...";
+    return ": " + d;
+}
 
 void Installer::run(Collection c, int gi) {
     GameEntry& g = c.games[gi];
@@ -444,6 +531,7 @@ void Installer::run(Collection c, int gi) {
     if (!write_game_discs(g.project / "game.toml", discs))
         return fail(T("No se pudo escribir game.toml en ") + path_to_utf8(g.project));
 
+    log_environment(c, g, discs);
     if (!link_framework(c, g)) return fail(T("No se pudo enlazar psxrecomp/ y recomp-ui/ al proyecto del juego."));
     if (!ensure_toolchain()) return fail("");
     if (cancel_) return fail("");
@@ -453,7 +541,15 @@ void Installer::run(Collection c, int gi) {
     int rc = run_process(q(fs::path(python_)) + L" " + q(cli) + L" generate --project-root " +
                              q(g.project) + L" --config " + q(g.project / "game.toml") + L" --disc " + q(discs[0]) + L" --json-progress",
                          c.root.wstring(), kGenerate);
-    if (rc != 0 || cancel_) return fail(T("Falló la generación (código ") + std::to_string(rc) + T("). Revisa el log."));
+    if (rc != 0 || cancel_) {
+        if (!cancel_) note_failure(rc);
+        if (rc == kExitVerify)
+            return fail(T("Tu disco tiene el serial correcto, pero no es la versión que usa este proyecto (")
+                        + g.title + (g.region.empty() ? "" : " " + g.region) + (g.revision.empty() ? "" : " " + g.revision) +
+                        T(", volcado Redump). Puede ser otra revisión del juego o un volcado hecho con otro "
+                          "programa: el detalle está abajo y en el log."));
+        return fail(T("Falló la generación (código ") + std::to_string(rc) + ")" + detail_suffix());
+    }
 
     std::string exe_base = g.title + " Recompiled";
     for (char& ch : exe_base)
@@ -465,7 +561,10 @@ void Installer::run(Collection c, int gi) {
                          L" --target psx-runtime --exe-basename " + q(exe_base) + L" --disc " +
                          q(discs[0]) + L" --no-pgo --cmake-extra=-DPSX_PGXP_VARIANT=ON --json-progress",
                      c.root.wstring(), kBuild);
-    if (rc != 0 || cancel_) return fail(T("Falló la compilación (código ") + std::to_string(rc) + T("). Revisa el log."));
+    if (rc != 0 || cancel_) {
+        if (!cancel_) note_failure(rc);
+        return fail(T("Falló la compilación (código ") + std::to_string(rc) + ")" + detail_suffix());
+    }
     // Versión con PGXP (opción de Gráficos). Si falla, el juego igual queda jugable sin ella.
     set_phase(kBuild, 0.9f, T("Compilando la versión con PGXP..."));
     run_process(q(fs::path(python_)) + L" " + q(cli) + L" rebuild --project-root " + q(g.project) +
