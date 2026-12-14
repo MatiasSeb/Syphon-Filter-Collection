@@ -3,9 +3,10 @@
 Revisado el 2026-12-11. La arquitectura está en `docs/ARQUITECTURA.md` y lo que ya funciona en
 el README. Formato **Ahora / Después / Más adelante**. Lo hecho queda al final como registro.
 
-Estado: **v0.3.0** (2026-12-11) en
+Estado: **v0.3.1** (2026-12-14) en
 [MatiasSeb/Syphon-Filtered-Recomp](https://github.com/MatiasSeb/Syphon-Filtered-Recomp/releases):
-packs de texturas HD, PGXP (experimental), filtro CRT con curvatura y máscara de fósforo, y
+botones de mando repetidos marcados, aceleración opcional para trackpad, y errores de instalación
+que dicen por qué fallaron (con el reporte ya lleno para GitHub). Antes, en la v0.3.0: packs de texturas HD, PGXP (experimental), filtro CRT con curvatura y máscara de fósforo, y
 sin la carga rápida que daba tirones. Antes, en la v0.2.1: versus local, mando en el jugador 1,
 exportar partidas, guardar texturas y botón de reportes. Releases automáticos (GitHub Actions)
 con notas desde `CHANGELOG.md`. Lo que sigue: probar el versus local con dos mandos reales y la
