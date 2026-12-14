@@ -1,0 +1,50 @@
+# Tests rápidos en Linux (código común, launcher y adaptador de mouse del runtime), sin
+# discos ni Windows. Responde en ~1 minuto en cada PR y push a main; el build completo de
+# Windows sigue en release.yml.
+#
+# Corre dos veces: normal y con AddressSanitizer + UndefinedBehaviorSanitizer, que atrapan
+# lecturas fuera de rango y desbordes en los lectores de memory cards y guardados.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [release, sanitizers]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      # Solo psxrecomp: los tests usan el adaptador de mouse con el parche del proyecto.
+      - name: Submódulo psxrecomp
+        run: git submodule update --init --depth 1 psxrecomp
+
+      - name: Aplicar patches/psxrecomp
+        run: bash tools/apply_psxrecomp_patch.sh
+
+      - name: Compilar
+        run: |
+          if [[ "${{ matrix.variant }}" == "sanitizers" ]]; then
+            flags="-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DSFC_BUILD_TESTS=ON \
+                  -DCMAKE_C_FLAGS="$flags" -DCMAKE_CXX_FLAGS="$flags"
+          else
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSFC_BUILD_TESTS=ON
+          fi
+          cmake --build build
+
+      - name: Tests
+        run: ctest --test-dir build --output-on-failure

@@ -105,6 +105,17 @@ tools/mingw.sh cmake --build launcher/build
 
 Después abre `launcher/build/SyphonFilterRecomped.exe`.
 
+Tests (no necesitan los discos; en Linux también corren):
+
+```bash
+bash tools/apply_psxrecomp_patch.sh
+cmake -S . -B build-tests -DSFC_BUILD_TESTS=ON && cmake --build build-tests
+ctest --test-dir build-tests --output-on-failure
+```
+
+Cada PR los corre en GitHub Actions (`.github/workflows/tests.yml`, ~1 minuto, también con
+sanitizers); el build completo de Windows va en `release.yml`.
+
 Los niveles que se cargan desde el disco (overlays) se capturan mientras juegas y se
 compilan a nativo con `bash tools/compile_overlays.sh sfN`. El arte del launcher se
 captura de tu propio disco con `tools/capture_art.py` y no sale de tu PC.
