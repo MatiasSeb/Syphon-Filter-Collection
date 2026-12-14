@@ -55,7 +55,7 @@ de que funcione.
 **Mando** (al final: el proyecto apunta a jugar con mouse y teclado)
 - [ ] Recorrer todas las pantallas del launcher con un mando real.
 - [ ] Confirmar en el juego que `input.ini` toma la reasignación de botones.
-- [ ] Marcar los botones de mando repetidos (el teclado ya los marca).
+- [x] Marcar los botones de mando repetidos, igual que el teclado (amarillo, con la otra acción en el aviso).
 
 ## Al final
 

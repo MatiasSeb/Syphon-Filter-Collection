@@ -10,6 +10,7 @@
 // juego, o se cierra si el usuario lo eligió.
 #include "collection.h"
 #include "game_settings.h"
+#include "bindings.h"
 #include "controls_map.h"
 #include "crash_report.h"
 #include "install_report.h"
@@ -1544,6 +1545,9 @@ int main(int, char**) {
 
                 int hover_now = -1;
                 const float col = 200 * ui;
+                // Otra acción con la misma tecla / el mismo botón (-1 si no hay).
+                const std::vector<int> dup_key = binding_conflicts(c.keyboard);
+                const std::vector<int> dup_pad = binding_conflicts(c.gamepad);
                 if (ImGui::BeginTable("binds", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_PadOuterX)) {
                     ImGui::TableSetupColumn(T("Acción en el juego"), ImGuiTableColumnFlags_WidthStretch);
                     ImGui::TableSetupColumn("PS1", ImGuiTableColumnFlags_WidthFixed, 90 * ui);
@@ -1567,10 +1571,9 @@ int main(int, char**) {
                             ImGui::TableNextColumn();
                             const std::string& val = kind == 1 ? c.keyboard[b] : c.gamepad[b];
                             const bool waiting = capture.kind == kind && capture.button == b;
-                            int dup = 0;   // otra acción con la misma tecla
-                            if (kind == 1 && val != "None")
-                                for (int o = 0; o < kPadButtonCount; ++o)
-                                    if (o != b && c.keyboard[o] == val) dup = 1;
+                            const std::vector<int>& dups = kind == 1 ? dup_key : dup_pad;
+                            const int other = b < (int)dups.size() ? dups[b] : -1;
+                            const bool dup = other >= 0 && !waiting;
                             std::string text = waiting ? (kind == 1 ? T("Aprieta una tecla...") : T("Aprieta un botón..."))
                                              : kind == 1 ? (val == "None" ? T("Sin asignar") : val)
                                                          : pad_source_label(val);
@@ -1583,7 +1586,9 @@ int main(int, char**) {
                             ImGui::PopID();
                             if (dup) {
                                 ImGui::PopStyleColor();
-                                ImGui::SetItemTooltip(T("Esta tecla también está asignada a otra acción."));
+                                ImGui::SetItemTooltip(kind == 1 ? T("Esta tecla también es «%s».")
+                                                                : T("Este botón también es «%s»."),
+                                                      T(kPadButtons[other].action));
                             }
                             if (waiting) ImGui::PopStyleColor();
                         }

@@ -44,6 +44,7 @@ add_executable(SyphonFilterRecomped WIN32
     src/toml_lite.cpp
     src/installer.cpp
     src/controls_map.cpp
+    src/bindings.cpp
     src/crash_report.cpp
     src/install_report.cpp
     src/memcard_io.cpp

@@ -6,10 +6,16 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+### Añadido
+- **Botones del mando repetidos** (Configurar → Controles): si dos acciones usan el mismo botón del mando, se marcan en amarillo como las teclas repetidas, y al pasar el mouse se ve con qué otra acción choca. Las teclas repetidas ahora también dicen con cuál.
+
 ### Corregido
 - **Instalación que falla sin decir por qué** (issue #1): el error ahora trae el motivo que dio el generador en vez de solo «código N». Si el disco tiene el serial correcto pero es otra revisión u otro volcado, lo dice con esas palabras. Si la carpeta está en una unidad que no es NTFS (un pendrive o disco FAT32/exFAT), también.
 - **«Reportar en GitHub» tras una instalación fallida** abre el formulario con el juego, la versión y el reporte (error + final de `install.log`) ya llenos, y lo deja copiado. La ruta de tu carpeta de usuario sale como `%USERPROFILE%`.
 - `install.log` empieza con la carpeta, la unidad, el espacio libre y los discos, y ya no repite cada línea dos veces.
+
+### Added (English)
+- **Repeated gamepad buttons** (Configure → Controls): two actions on the same gamepad button are marked in yellow, like repeated keys, and the tooltip names the other action. Repeated keys now name it too.
 
 ### Fixed (English)
 - **Installs that failed without saying why** (issue #1): the error now carries the generator's reason instead of just "code N", and says so plainly when the disc has the right serial but is another revision or dump, or when the folder is on a non-NTFS drive.

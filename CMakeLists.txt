@@ -44,6 +44,11 @@ if(SFC_BUILD_TESTS)
     target_compile_features(test_players PRIVATE cxx_std_20)   # como el launcher (u8string)
     add_test(NAME players COMMAND test_players)
 
+    # Controles: teclas y botones del mando repetidos (se marcan en amarillo).
+    add_executable(test_bindings tests/test_bindings.cpp launcher/src/bindings.cpp)
+    target_include_directories(test_bindings PRIVATE launcher/src)
+    add_test(NAME bindings COMMAND test_bindings)
+
     # Reporte de una instalación fallida: final del log, usuario tapado, URL del formulario.
     add_executable(test_install_report tests/test_install_report.cpp launcher/src/install_report.cpp)
     target_include_directories(test_install_report PRIVATE launcher/src)
