@@ -6,6 +6,12 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+### Añadido
+- **Botones del mando repetidos** (Configurar → Controles): si dos acciones usan el mismo botón del mando, se marcan en amarillo como las teclas repetidas, y al pasar el mouse se ve con qué otra acción choca. Las teclas repetidas ahora también dicen con cuál.
+
+### Added (English)
+- **Repeated gamepad buttons** (Configure → Controls): two actions on the same gamepad button are marked in yellow, like repeated keys, and the tooltip names the other action. Repeated keys now name it too.
+
 ## v0.3.0 — 2026-12-11
 
 ### Quitado

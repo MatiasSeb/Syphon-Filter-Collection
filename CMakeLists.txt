@@ -44,6 +44,11 @@ if(SFC_BUILD_TESTS)
     target_compile_features(test_players PRIVATE cxx_std_20)   # como el launcher (u8string)
     add_test(NAME players COMMAND test_players)
 
+    # Controles: teclas y botones del mando repetidos (se marcan en amarillo).
+    add_executable(test_bindings tests/test_bindings.cpp launcher/src/bindings.cpp)
+    target_include_directories(test_bindings PRIVATE launcher/src)
+    add_test(NAME bindings COMMAND test_bindings)
+
     # Aviso de versión nueva: comparar versiones y leer la respuesta de GitHub (sin red).
     add_executable(test_update_check tests/test_update_check.cpp launcher/src/update_check.cpp)
     target_include_directories(test_update_check PRIVATE launcher/src)
