@@ -8,6 +8,7 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ### Añadido
 - **Botones del mando repetidos** (Configurar → Controles): si dos acciones usan el mismo botón del mando, se marcan en amarillo como las teclas repetidas, y al pasar el mouse se ve con qué otra acción choca. Las teclas repetidas ahora también dicen con cuál.
+- **Aceleración para trackpad** (Configurar → Mouse → Aceleración): apagada por defecto (1:1 exacto). Con trackpad, los movimientos lentos siguen 1:1 y los rápidos giran más, hasta el doble con 0.50 y el triple con 1.00. Los juegos instalados antes necesitan reinstalarse para tenerla.
 
 ### Corregido
 - **Instalación que falla sin decir por qué** (issue #1): el error ahora trae el motivo que dio el generador en vez de solo «código N». Si el disco tiene el serial correcto pero es otra revisión u otro volcado, lo dice con esas palabras. Si la carpeta está en una unidad que no es NTFS (un pendrive o disco FAT32/exFAT), también.
@@ -16,6 +17,7 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ### Added (English)
 - **Repeated gamepad buttons** (Configure → Controls): two actions on the same gamepad button are marked in yellow, like repeated keys, and the tooltip names the other action. Repeated keys now name it too.
+- **Trackpad acceleration** (Configure → Mouse → Acceleration): off by default (exact 1:1). On a trackpad, slow moves stay 1:1 and fast ones turn further, up to double at 0.50 and triple at 1.00. Games installed earlier need a reinstall.
 
 ### Fixed (English)
 - **Installs that failed without saying why** (issue #1): the error now carries the generator's reason instead of just "code N", and says so plainly when the disc has the right serial but is another revision or dump, or when the folder is on a non-NTFS drive.
