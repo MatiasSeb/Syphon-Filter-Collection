@@ -349,6 +349,7 @@ GameSettings load_game_settings(const GameEntry& g) {
     s.mouse.aim_yaw = tl::get_float(gt, mc, "aim_yaw_sensitivity", 1.0f);
     s.mouse.aim_pitch = tl::get_float(gt, mc, "aim_pitch_sensitivity", 1.0f);
     s.mouse.invert_y = tl::get_bool(gt, mc, "invert_y", false);
+    s.mouse.accel = std::clamp(tl::get_float(gt, mc, "acceleration", 0.0f), 0.0f, 1.0f);
     for (int i = 0; i < kMouseButtonCount; ++i) {
         const std::string v = tl::get_str(gt, "controller.mouse_buttons", kMouseButtonKeys[i], "");
         for (int t = 0; t < kMouseTargetCount; ++t)
@@ -434,6 +435,7 @@ bool save_mouse(const GameEntry& g, const MouseSettings& m, std::string& error) 
         {"aim_yaw_sensitivity", f2(m.aim_yaw)},
         {"aim_pitch_sensitivity", f2(m.aim_pitch)},
         {"invert_y", b(m.invert_y)},
+        {"acceleration", f2(std::clamp(m.accel, 0.0f, 1.0f))},
     };
     std::vector<std::pair<std::string, std::string>> mb;
     for (int i = 0; i < kMouseButtonCount; ++i)

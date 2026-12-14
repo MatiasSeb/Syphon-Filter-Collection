@@ -6,6 +6,12 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+### Añadido
+- **Aceleración para trackpad** (Configurar → Mouse → Aceleración): apagada por defecto (1:1 exacto). Con trackpad, los movimientos lentos siguen 1:1 y los rápidos giran más, hasta el doble con 0.50 y el triple con 1.00. Los juegos instalados antes necesitan reinstalarse para tenerla.
+
+### Added (English)
+- **Trackpad acceleration** (Configure → Mouse → Acceleration): off by default (exact 1:1). On a trackpad, slow moves stay 1:1 and fast ones turn further, up to double at 0.50 and triple at 1.00. Games installed earlier need a reinstall.
+
 ## v0.3.0 — 2026-12-11
 
 ### Quitado
