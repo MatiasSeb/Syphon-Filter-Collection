@@ -44,13 +44,10 @@ if(SFC_BUILD_TESTS)
     target_compile_features(test_players PRIVATE cxx_std_20)   # como el launcher (u8string)
     add_test(NAME players COMMAND test_players)
 
-    # Pestaña Mouse: aceleración para trackpad <-> [controller.mouse_camera] acceleration.
-    add_executable(test_mouse_settings tests/test_mouse_settings.cpp launcher/src/game_settings.cpp
-                   launcher/src/memcard_io.cpp launcher/src/toml_lite.cpp launcher/src/i18n.cpp
-                   launcher/src/collection.cpp launcher/src/disc_probe.cpp)
-    target_include_directories(test_mouse_settings PRIVATE launcher/src)
-    target_compile_features(test_mouse_settings PRIVATE cxx_std_20)
-    add_test(NAME mouse_settings COMMAND test_mouse_settings)
+    # Controles: teclas y botones del mando repetidos (se marcan en amarillo).
+    add_executable(test_bindings tests/test_bindings.cpp launcher/src/bindings.cpp)
+    target_include_directories(test_bindings PRIVATE launcher/src)
+    add_test(NAME bindings COMMAND test_bindings)
 
     # Aviso de versión nueva: comparar versiones y leer la respuesta de GitHub (sin red).
     add_executable(test_update_check tests/test_update_check.cpp launcher/src/update_check.cpp)
@@ -69,6 +66,14 @@ if(SFC_BUILD_TESTS)
             add_executable(test_mouse_pad_adapter psxrecomp/runtime/tests/test_mouse_pad_adapter.c ${_mpa})
             target_include_directories(test_mouse_pad_adapter PRIVATE psxrecomp/runtime/include)
             add_test(NAME mouse_pad_adapter COMMAND test_mouse_pad_adapter)
+            # Mira con mouse del runtime ("modo simple" del parche, el que usa SF1).
+            add_executable(test_mouse_camera psxrecomp/runtime/tests/test_mouse_camera.c
+                           psxrecomp/runtime/src/mouse_camera.c)
+            target_include_directories(test_mouse_camera PRIVATE psxrecomp/runtime/include)
+            if(NOT MSVC)
+                target_link_libraries(test_mouse_camera PRIVATE m)
+            endif()
+            add_test(NAME mouse_camera COMMAND test_mouse_camera)
         else()
             message(STATUS "psxrecomp sin el parche: falta tools/apply_psxrecomp_patch.sh (test de mouse omitido)")
         endif()

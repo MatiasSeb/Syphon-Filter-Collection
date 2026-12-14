@@ -1,8 +1,8 @@
 #include "controls_map.h"
+#include "bindings.h"
 #include "i18n.h"
 
 #include <algorithm>
-#include <cctype>
 #include <string>
 #include <vector>
 
@@ -30,18 +30,11 @@ const std::vector<std::vector<Key>> kRows = {
 };
 const float kRowWidth = 13.5f;   // ancho de la fila más larga, en unidades
 
-bool same_key(const std::string& a, const char* b) {
-    if (a.size() != std::char_traits<char>::length(b)) return false;
-    for (size_t i = 0; i < a.size(); ++i)
-        if (std::tolower((unsigned char)a[i]) != std::tolower((unsigned char)b[i])) return false;
-    return true;
-}
-
 // Acciones asignadas a una tecla (puede haber más de una: se marca como conflicto).
 std::vector<int> actions_for(const ControlSettings& c, const char* sdl) {
     std::vector<int> out;
     for (int i = 0; i < kPadButtonCount && i < (int)c.keyboard.size(); ++i)
-        if (c.keyboard[i] != "None" && same_key(c.keyboard[i], sdl)) out.push_back(i);
+        if (!same_binding(c.keyboard[i], "None") && same_binding(c.keyboard[i], sdl)) out.push_back(i);
     return out;
 }
 
