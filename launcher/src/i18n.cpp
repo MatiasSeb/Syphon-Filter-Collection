@@ -221,6 +221,12 @@ const struct { const char* es; const char* en; } kTable[] = {
     {"Sin asignar", "Unassigned"},
     {"Esta tecla también es «%s».", "This key is also «%s»."},
     {"Este botón también es «%s».", "This button is also «%s»."},
+    {"Aceleración (trackpad)", "Acceleration (trackpad)"},
+    {"0 = apagada, 1:1 exacto (recomendado con mouse). Con trackpad, los movimientos lentos siguen 1:1 y "
+     "los rápidos giran más, hasta el doble con 0.50 y el triple con 1.00. Los juegos instalados antes "
+     "necesitan reinstalarse para tenerla.",
+     "0 = off, exact 1:1 (recommended with a mouse). On a trackpad, slow moves stay 1:1 and fast ones turn "
+     "further, up to double at 0.50 and triple at 1.00. Games installed earlier need a reinstall to get it."},
     {"Restaurar controles por defecto", "Restore default controls"},
     {"Teclado y mando vuelven a la configuración recomendada.", "Keyboard and controller go back to the recommended setup."},
     {"L3 (stick izq.)", "L3 (left stick)"},
