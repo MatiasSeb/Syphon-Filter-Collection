@@ -6,6 +6,12 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+### Añadido
+- **Más atajos de mando en el launcher**: X abre Partidas desde la biblioteca, Start juega desde Configurar, Select cancela al asignar un botón del mando, y la barra lateral muestra los botones. Elegir carpetas o archivos (discos, importar y exportar) sigue pidiendo mouse, porque abre las ventanas de Windows.
+
+### Added (English)
+- **More gamepad shortcuts in the launcher**: X opens Saves from the library, Start plays from Configure, Select cancels while assigning a gamepad button, and the sidebar shows the buttons. Picking folders or files (discs, import and export) still needs the mouse, since it opens Windows dialogs.
+
 ## v0.3.2 — 2026-12-15
 
 ### Corregido

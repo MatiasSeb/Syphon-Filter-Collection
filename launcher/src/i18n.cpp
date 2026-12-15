@@ -77,7 +77,8 @@ const struct { const char* es; const char* en; } kTable[] = {
      "Pick the folder with your .cue/.bin files: the launcher recognizes each disc by its serial."},
     {"Cerrar el launcher al abrir un juego", "Close the launcher when a game opens"},
     {"Elige la carpeta donde tienes tus discos para empezar.", "Pick the folder with your discs to start."},
-    {"Flechas o clic: elegir · Enter / A: jugar · Y: configurar", "Arrows or click: select · Enter / A: play · Y: configure"},
+    {"Flechas o clic: elegir · Enter / A: jugar · Y: configurar · X: partidas", "Arrows or click: select · Enter / A: play · Y: configure · X: saves"},
+    {"Mando: LB/RB sección · A elegir · B volver · Start jugar", "Gamepad: LB/RB section · A select · B back · Start play"},
     {"LB / RB: cambiar sección", "LB / RB: change section"},
     {"Idioma", "Language"},
     {"Automático (Windows)", "Automatic (Windows)"},
@@ -173,8 +174,8 @@ const struct { const char* es; const char* en; } kTable[] = {
      "Finer interpolation for the sound chip (SPU). Uses a bit more CPU."},
 
     // Controles
-    {"Así se juega con teclado y mouse. Clic en una tecla del esquema (o en la tabla) y aprieta la tecla nueva. Esc cancela; Retroceso la deja libre.",
-     "This is how you play with keyboard and mouse. Click a key on the layout (or in the table) and press the new key. Esc cancels; Backspace clears it."},
+    {"Así se juega con teclado y mouse. Clic en una tecla del esquema (o en la tabla) y aprieta la tecla nueva. Esc cancela; Retroceso la deja libre. Con mando: elige la casilla con A y aprieta el botón nuevo; Select cancela.",
+     "This is how you play with keyboard and mouse. Click a key on the layout (or in the table) and press the new key. Esc cancels; Backspace clears it. With a gamepad: pick the box with A and press the new button; Select cancels."},
     {"Los botones del mouse se asignan en la sección Mouse; la rueda cambia de arma.",
      "Mouse buttons are assigned in the Mouse section; the wheel switches weapons."},
     {"Teclado", "Keyboard"},

@@ -636,8 +636,10 @@ int main(int, char**) {
                                       (ev.type == SDL_EVENT_KEY_DOWN && ev.key.key == SDLK_ESCAPE))) {
                 std::string src;
                 if (ev.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
-                    if (const char* s = SDL_GetGamepadStringForButton((SDL_GamepadButton)ev.gbutton.button))
-                        src = s;
+                    // Back/Select cancela, como Esc: si no, con mando no hay forma de salir.
+                    if (ev.gbutton.button != SDL_GAMEPAD_BUTTON_BACK)
+                        if (const char* s = SDL_GetGamepadStringForButton((SDL_GamepadButton)ev.gbutton.button))
+                            src = s;
                 } else if (ev.type == SDL_EVENT_GAMEPAD_AXIS_MOTION) {
                     const auto axis = (SDL_GamepadAxis)ev.gaxis.axis;
                     if (ev.gaxis.value > -24000 && ev.gaxis.value < 24000) continue;
@@ -1180,7 +1182,10 @@ int main(int, char**) {
                      ImGui::IsKeyPressed(ImGuiKey_GamepadFaceUp, false)))
                     open_game_screen(i, kVideo);
                 ImGui::SameLine(0, theme::kGap * ui);
-                if (ImGui::Button(T("Partidas"), ImVec2(half, btn_h))) open_game_screen(i, kSaves);
+                if (ImGui::Button(T("Partidas"), ImVec2(half, btn_h)) ||
+                    (is_sel && accept_keys && g.installed() &&
+                     ImGui::IsKeyPressed(ImGuiKey_GamepadFaceLeft, false)))
+                    open_game_screen(i, kSaves);
                 ImGui::EndDisabled();
                 ImGui::EndChild();
                 ImGui::PopID();
@@ -1214,7 +1219,7 @@ int main(int, char**) {
             else if (any_missing)
                 ImGui::TextColored(theme::kWarn, T("Elige la carpeta donde tienes tus discos para empezar."));
             else
-                ImGui::TextDisabled(T("Flechas o clic: elegir · Enter / A: jugar · Y: configurar"));
+                ImGui::TextDisabled(T("Flechas o clic: elegir · Enter / A: jugar · Y: configurar · X: partidas"));
         } else {
             // ================= JUEGO: CONFIGURACIÓN =================
             GameEntry& g = collection.games[selected];
@@ -1289,9 +1294,15 @@ int main(int, char**) {
                 ImGui::PushStyleColor(ImGuiCol_Button, ImGui::ColorConvertU32ToFloat4(pal.band_top));
                 ImGui::PushStyleColor(ImGuiCol_ButtonHovered,
                                       ImGui::ColorConvertU32ToFloat4(theme::with_alpha(pal.accent, 0.55f)));
-                if (ImGui::Button(T("JUGAR"), ImVec2(-1, btn_h))) play(g);
+                if (ImGui::Button(T("JUGAR"), ImVec2(-1, btn_h)) ||
+                    (accept_keys && g.installed() && g.discs_ok() &&   // el atajo respeta el botón deshabilitado
+                     ImGui::IsKeyPressed(ImGuiKey_GamepadStart, false)))
+                    play(g);
                 ImGui::PopStyleColor(2);
                 ImGui::EndDisabled();
+                ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+                ImGui::TextWrapped("%s", T("Mando: LB/RB sección · A elegir · B volver · Start jugar"));
+                ImGui::PopStyleColor();
             }
             ImGui::EndChild();
             ImGui::PopStyleVar();
@@ -1533,7 +1544,8 @@ int main(int, char**) {
                 ImGui::Spacing();
                 ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
                 ImGui::TextWrapped(T("Así se juega con teclado y mouse. Clic en una tecla del esquema (o en "
-                                   "la tabla) y aprieta la tecla nueva. Esc cancela; Retroceso la deja libre."));
+                                   "la tabla) y aprieta la tecla nueva. Esc cancela; Retroceso la deja libre. "
+                                   "Con mando: elige la casilla con A y aprieta el botón nuevo; Select cancela."));
                 ImGui::PopStyleColor();
                 ImGui::Spacing();
                 const ControlsMapResult map = draw_controls_map(

@@ -56,6 +56,7 @@ de que funcione.
 
 **Mando** (al final: el proyecto apunta a jugar con mouse y teclado)
 - [ ] Recorrer todas las pantallas del launcher con un mando real.
+- [x] Huecos de mando cerrados (2026-12-15, revisando el código): X abre Partidas en la biblioteca, Start juega desde Configurar, Select cancela la captura de un botón, y ayudas de mando en pantalla. Lo que no se puede con mando: las ventanas de Windows para elegir carpetas o archivos (discos, importar y exportar partidas).
 - [ ] Confirmar en el juego que `input.ini` toma la reasignación de botones.
 - [x] Marcar los botones de mando repetidos, igual que el teclado (amarillo, con la otra acción en el aviso).
 
