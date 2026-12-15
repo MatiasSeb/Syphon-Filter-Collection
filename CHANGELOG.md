@@ -6,6 +6,14 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+## v0.3.2 — 2026-12-15
+
+### Corregido
+- **La instalación fallaba al compilar en v0.3.0 y v0.3.1** (issue #1): el zip no traía `psxrecomp/runtime/src/hd_texture_dump.cpp` (el volcado de texturas HD que agrega nuestro parche), y cmake se detenía con «Cannot find source file». Ahora viene, y el armado del zip revisa que esté todo lo que pide CMake antes de publicarse.
+
+### Fixed (English)
+- **Installs failed while building in v0.3.0 and v0.3.1** (issue #1): the zip was missing `psxrecomp/runtime/src/hd_texture_dump.cpp` (the HD texture dump our patch adds), so cmake stopped with "Cannot find source file". It's included now, and packaging checks that everything CMake asks for is in the zip before publishing.
+
 ## v0.3.1 — 2026-12-14
 
 ### Añadido

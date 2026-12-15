@@ -41,6 +41,12 @@ copy_tracked() {   # $1 = carpeta con repo git, $2 = regex de rutas a excluir
 }
 bash tools/apply_psxrecomp_patch.sh >/dev/null
 copy_tracked psxrecomp '^(accuracy|lab|\.github)/'
+# Los archivos que el parche crea no están versionados en el submódulo, así que
+# git ls-files no los lista (issue #1: faltaba runtime/src/hd_texture_dump.cpp y la
+# instalación fallaba en cmake). Se copian aparte.
+for p in "$ROOT"/patches/psxrecomp/*.patch; do
+    git -C psxrecomp apply --summary "$p" | sed -n 's/^ create mode [0-7]* //p'
+done | (cd psxrecomp && tar -cf - -T -) | tar -xf - -C "$OUT/psxrecomp"
 copy_tracked recomp-ui '^(\.github|tests|test_data)/'
 
 # OpenBIOS ya recompilado (OpenBIOS es MIT; los tres juegos usan bios_config OpenBIOS).
@@ -84,6 +90,8 @@ if grep -rIl --exclude='*.md' -e 'E:/syphon' -e 'E:\\syphon' -e 'C:/Users/' -e '
         "$OUT/games" "$OUT/collection.toml" "$OUT/LEEME.txt" 2>/dev/null | grep .; then
     echo "!! rutas de esta PC en el paquete"; bad=1
 fi
+# Todo lo que runtime.cmake nombra tiene que venir: si no, cmake falla en la PC del jugador.
+"$ROOT/tools/mingw.sh" python -I "$ROOT/tools/check_package.py" "$OUT/psxrecomp" || bad=1
 [[ $bad == 0 ]] || exit 1
 
 # 5. Zip
