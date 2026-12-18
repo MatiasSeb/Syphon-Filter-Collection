@@ -6,6 +6,14 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+## v0.4.1 — 2026-12-18
+
+### Añadido
+- **Respaldo de partidas en RecompLauncher**: `recomplauncher.json` dice dónde están las partidas de los tres juegos (memory cards y guardados rápidos), así RecompLauncher las respalda después de cada sesión y las puede llevar a otro PC.
+
+### Added (English)
+- **Save backups in RecompLauncher**: `recomplauncher.json` now lists where all three games keep their saves (memory cards and save states), so RecompLauncher backs them up after each session and can carry them to another PC.
+
 ## v0.4.0 — 2026-12-18
 
 ### Añadido

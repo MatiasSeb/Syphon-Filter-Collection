@@ -3,7 +3,7 @@
 Revisado el 2026-12-18. La arquitectura está en `docs/ARQUITECTURA.md` y lo que ya funciona en
 el README. Formato **Ahora / Después / Más adelante**. Lo hecho queda al final como registro.
 
-Estado: **v0.4.0** (2026-12-18) en
+Estado: **v0.4.1** (2026-12-18, respaldo de partidas en RecompLauncher); v0.4.0 (2026-12-18) en
 [MatiasSeb/Syphon-Filtered-Recomp](https://github.com/MatiasSeb/Syphon-Filtered-Recomp/releases):
 instalable desde RecompLauncher y launcher con más atajos de mando. Antes, en la v0.3.2:
 arregla la instalación, que fallaba al compilar porque al zip le faltaba una fuente. Antes, en la v0.3.1:
