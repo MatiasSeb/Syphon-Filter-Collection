@@ -6,8 +6,8 @@
 #   2. OpenBIOS recompilado a C (psxrecomp/generated/OpenBIOS_*): MIT, va en el zip.
 #      Nunca SCPH*: esos salen de la BIOS de Sony.
 #   3. Fuente de SDL3 (versión fijada por psxrecomp) para el launcher
-#   4. Launcher (launcher/build/SyphonFilterRecomped.exe)
-#   5. tools/package_release.sh -> dist/SyphonFilterRecomped-vX.Y.Z-windows-x64.zip (+ .sha256)
+#   4. Launcher (launcher/build/SyphonFilterCollection.exe)
+#   5. tools/package_release.sh -> dist/SyphonFilterCollection-vX.Y.Z-windows-x64.zip (+ .sha256)
 #
 # Requiere MSYS2 MINGW64 en C:\msys64 con gcc, cmake, ninja y python (ver tools/mingw.sh).
 set -euo pipefail
@@ -38,6 +38,6 @@ echo "== 4. launcher"
 echo "== 5. paquete"
 bash tools/package_release.sh
 VERSION="$(tr -d ' \r\n' < VERSION)"
-ZIP="dist/SyphonFilterRecomped-v$VERSION-windows-x64.zip"
+ZIP="dist/SyphonFilterCollection-v$VERSION-windows-x64.zip"
 (cd dist && sha256sum "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")
 cat "$ZIP.sha256"

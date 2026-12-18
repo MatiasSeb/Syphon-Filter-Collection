@@ -68,7 +68,7 @@ int main() {
 
     // Sin reporte, o sin espacio para él: solo los campos cortos.
     CHECK(bug_report_url("", "", "") ==
-          "https://github.com/MatiasSeb/Syphon-Filtered-Recomp/issues/new?template=bug_report.yml");
+          "https://github.com/MatiasSeb/Syphon-Filter-Collection/issues/new?template=bug_report.yml");
     CHECK(!contains(bug_report_url("", "v1", "x", 50), "report="));
 
     if (failures) { std::fprintf(stderr, "%d fallo(s)\n", failures); return 1; }

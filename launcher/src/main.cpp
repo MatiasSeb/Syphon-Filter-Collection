@@ -1,4 +1,4 @@
-// Syphon Filter Recomped — launcher.
+// Syphon Filter Collection — launcher.
 //
 // Dos pantallas en la misma ventana:
 //   * Biblioteca: los juegos de collection.toml con el estado de su build y de sus discos.
@@ -522,7 +522,7 @@ int main(int argc, char** argv) {
         set_lang(lang_from_setting(collection.lang));
         // Bajo RecompLauncher (RECOMPLAUNCHER=1) las actualizaciones las trae él.
         if (collection.check_updates && !SDL_getenv("RECOMPLAUNCHER")) {
-            start_update_check("MatiasSeb/Syphon-Filtered-Recomp", app_version);
+            start_update_check("MatiasSeb/Syphon-Filter-Collection", app_version);
         }
         for (auto& g : collection.games) refresh_game(collection, g);   // discos del jugador
         settle_sessions(collection);

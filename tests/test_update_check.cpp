@@ -20,10 +20,10 @@ int main() {
     UpdateInfo u;
     const char* json =
         "{\"url\":\"https://api.github.com/x\",\"html_url\":\"https://github.com/MatiasSeb/"
-        "Syphon-Filtered-Recomp/releases/tag/v0.2.0\",\"id\":1,\"tag_name\":\"v0.2.0\"}";
+        "Syphon-Filter-Collection/releases/tag/v0.2.0\",\"id\":1,\"tag_name\":\"v0.2.0\"}";
     CHECK(parse_latest_release(json, u));
     CHECK(u.tag == "v0.2.0");
-    CHECK(u.url == "https://github.com/MatiasSeb/Syphon-Filtered-Recomp/releases/tag/v0.2.0");
+    CHECK(u.url == "https://github.com/MatiasSeb/Syphon-Filter-Collection/releases/tag/v0.2.0");
     CHECK(!parse_latest_release("{\"message\":\"Not Found\"}", u));
 
     if (failures) { std::fprintf(stderr, "%d fallo(s)\n", failures); return 1; }

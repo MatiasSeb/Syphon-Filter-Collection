@@ -53,7 +53,7 @@ std::atomic<bool> g_started{false};
 
 #ifdef _WIN32
 bool http_get(const std::wstring& host, const std::wstring& path, std::string& body) {
-    HINTERNET s = WinHttpOpen(L"SyphonFilterRecomped-launcher", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+    HINTERNET s = WinHttpOpen(L"SyphonFilterCollection-launcher", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
                               WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!s) return false;
     WinHttpSetTimeouts(s, 5000, 5000, 5000, 5000);

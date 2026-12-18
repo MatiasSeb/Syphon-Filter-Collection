@@ -5,7 +5,7 @@ archivo nombra una fuente que no viene en el zip, la instalación falla con
 "Cannot find source file" (issue #1, v0.3.0 y v0.3.1: faltaba hd_texture_dump.cpp,
 que crea nuestro parche y que `git ls-files` no veía).
 
-    python tools/check_package.py dist/SyphonFilterRecomped/psxrecomp
+    python tools/check_package.py dist/SyphonFilterCollection/psxrecomp
 
 Sale con código 1 y la lista de lo que falta si algo no está.
 """

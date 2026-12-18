@@ -1,8 +1,8 @@
 {
   "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
   "format": 1,
-  "name": "Syphon Filter Recomped",
-  "repo": "MatiasSeb/Syphon-Filtered-Recomp",
+  "name": "Syphon Filter Collection",
+  "repo": "MatiasSeb/Syphon-Filter-Collection",
   "inputs": [
     {
       "id": "sf1",
@@ -56,10 +56,10 @@
     }
   ],
   "start": {
-    "program": ["SyphonFilterRecomped.exe"]
+    "program": ["SyphonFilterCollection.exe"]
   },
   "prepare": {
-    "program": ["SyphonFilterRecomped.exe"],
+    "program": ["SyphonFilterCollection.exe"],
     "args": [
       "--prepare",
       "--sf1={input:sf1}",

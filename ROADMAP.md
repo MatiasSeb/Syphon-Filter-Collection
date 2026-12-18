@@ -1,10 +1,10 @@
-# Roadmap — Syphon Filter Recomped
+# Roadmap — Syphon Filter Collection
 
 Revisado el 2026-12-18. La arquitectura está en `docs/ARQUITECTURA.md` y lo que ya funciona en
 el README. Formato **Ahora / Después / Más adelante**. Lo hecho queda al final como registro.
 
-Estado: **v0.4.1** (2026-12-18, respaldo de partidas en RecompLauncher); v0.4.0 (2026-12-18) en
-[MatiasSeb/Syphon-Filtered-Recomp](https://github.com/MatiasSeb/Syphon-Filtered-Recomp/releases):
+Estado: **v0.5.0** (2026-12-18, nuevo nombre: Syphon Filter Collection); v0.4.1 (2026-12-18, respaldo de partidas en RecompLauncher); v0.4.0 (2026-12-18) en
+[MatiasSeb/Syphon-Filter-Collection](https://github.com/MatiasSeb/Syphon-Filter-Collection/releases):
 instalable desde RecompLauncher y launcher con más atajos de mando. Antes, en la v0.3.2:
 arregla la instalación, que fallaba al compilar porque al zip le faltaba una fuente. Antes, en la v0.3.1:
 botones de mando repetidos marcados, aceleración opcional para trackpad, y errores de instalación
@@ -99,7 +99,7 @@ La v0.4.0 (2026-12-18) trajo RecompLauncher y los atajos de mando del launcher; 
 - [x] El estado del launcher guarda discos elegidos, carpeta de discos y "cerrar al jugar".
 
 **Publicación en GitHub (v0.1.0, 2026-12-10)**
-- [x] Repo público `MatiasSeb/Syphon-Filtered-Recomp`; sin discos, BIOS, código generado
+- [x] Repo público `MatiasSeb/Syphon-Filter-Collection`; sin discos, BIOS, código generado
       ni rutas de esta PC (filtro `nodiscs`, `CLAUDE.md`/`KICKOFF.md` fuera).
 - [x] Prueba como PC limpio (perfil vacío, sin MSYS2): toolchain + SF1 en 77 s; arreglo de
       las junctions `games/sfN/psxrecomp` (overlays compilados).

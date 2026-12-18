@@ -1,6 +1,6 @@
 # Arquitectura y decisiones
 
-Cómo está armado Syphon Filter Recomped y por qué. Lo que funciona hoy está en el
+Cómo está armado Syphon Filter Collection y por qué. Lo que funciona hoy está en el
 [README](../README.md); lo que viene, en el [ROADMAP](../ROADMAP.md).
 
 ## Piezas

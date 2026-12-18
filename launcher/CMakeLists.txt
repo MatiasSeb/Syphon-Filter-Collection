@@ -1,11 +1,11 @@
-# Launcher de Syphon Filter Recomped (SF1, SF2 y SF3 recompilados).
+# Launcher de Syphon Filter Collection (SF1, SF2 y SF3 recompilados).
 # SDL3 + Dear ImGui (OpenGL3). Reutiliza la copia de ImGui de recomp-ui y el código
 # fuente de SDL3 que ya bajó el build de un juego (sin descargas nuevas).
 #
 #   tools/mingw.sh cmake -S launcher -B launcher/build -G Ninja -DCMAKE_BUILD_TYPE=Release
 #   tools/mingw.sh cmake --build launcher/build
 cmake_minimum_required(VERSION 3.20)
-project(SyphonFilterRecomped C CXX)
+project(SyphonFilterCollection C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -37,7 +37,7 @@ set(SDL_TESTS OFF CACHE BOOL "" FORCE)
 set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
 add_subdirectory("${SFC_SDL3_SOURCE_DIR}" sdl3 EXCLUDE_FROM_ALL)
 
-add_executable(SyphonFilterRecomped WIN32
+add_executable(SyphonFilterCollection WIN32
     src/main.cpp
     src/collection.cpp
     src/game_settings.cpp
@@ -60,28 +60,28 @@ add_executable(SyphonFilterRecomped WIN32
     "${SFC_IMGUI_DIR}/backends/imgui_impl_opengl3.cpp")
 if(WIN32)
     enable_language(RC)
-    target_sources(SyphonFilterRecomped PRIVATE res/app.rc)   # ícono propio
+    target_sources(SyphonFilterCollection PRIVATE res/app.rc)   # ícono propio
 endif()
-target_include_directories(SyphonFilterRecomped PRIVATE
+target_include_directories(SyphonFilterCollection PRIVATE
     "${SFC_IMGUI_DIR}" "${SFC_IMGUI_DIR}/backends"
     "${SFC_ROOT}/recomp-ui/src/third_party")                     # stb_image.h
-target_link_libraries(SyphonFilterRecomped PRIVATE SDL3::SDL3-static)
+target_link_libraries(SyphonFilterCollection PRIVATE SDL3::SDL3-static)
 if(WIN32)
-    target_link_libraries(SyphonFilterRecomped PRIVATE opengl32 bcrypt winhttp)
+    target_link_libraries(SyphonFilterCollection PRIVATE opengl32 bcrypt winhttp)
     if(MINGW)
-        target_link_options(SyphonFilterRecomped PRIVATE -static -static-libgcc -static-libstdc++)
+        target_link_options(SyphonFilterCollection PRIVATE -static -static-libgcc -static-libstdc++)
     endif()
 endif()
 
 # Fuentes de recomp-ui junto al exe.
-add_custom_command(TARGET SyphonFilterRecomped POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:SyphonFilterRecomped>/fonts"
+add_custom_command(TARGET SyphonFilterCollection POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:SyphonFilterCollection>/fonts"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${SFC_ROOT}/recomp-ui/assets/common/fonts/LatoLatin-Regular.ttf"
         "${SFC_ROOT}/recomp-ui/assets/common/fonts/LatoLatin-Bold.ttf"
-        "$<TARGET_FILE_DIR:SyphonFilterRecomped>/fonts"
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:SyphonFilterRecomped>/res"
+        "$<TARGET_FILE_DIR:SyphonFilterCollection>/fonts"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:SyphonFilterCollection>/res"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_SOURCE_DIR}/res/emblem.png"
-        "$<TARGET_FILE_DIR:SyphonFilterRecomped>/res"
+        "$<TARGET_FILE_DIR:SyphonFilterCollection>/res"
     VERBATIM)

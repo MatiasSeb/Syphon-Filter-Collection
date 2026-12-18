@@ -6,6 +6,14 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+## v0.5.0 — 2026-12-18
+
+### Cambiado
+- **Nuevo nombre: Syphon Filter Collection** (antes Syphon Filter Recomped), para que se distinga de los otros ports y diga que trae los tres juegos. El repo pasó a `MatiasSeb/Syphon-Filter-Collection` (los links viejos redirigen), el launcher es `SyphonFilterCollection.exe` y el zip `SyphonFilterCollection-vX.Y.Z-windows-x64.zip`. Tus partidas y ajustes no cambian de lugar: si descomprimes encima de la carpeta anterior, puedes borrar el `SyphonFilterRecomped.exe` viejo.
+
+### Changed (English)
+- **New name: Syphon Filter Collection** (formerly Syphon Filter Recomped), so it stands apart from the other ports and says it has all three games. The repo is now `MatiasSeb/Syphon-Filter-Collection` (old links redirect), the launcher is `SyphonFilterCollection.exe` and the zip `SyphonFilterCollection-vX.Y.Z-windows-x64.zip`. Your saves and settings stay where they were: if you unzip over the old folder, you can delete the old `SyphonFilterRecomped.exe`.
+
 ## v0.4.1 — 2026-12-18
 
 ### Añadido

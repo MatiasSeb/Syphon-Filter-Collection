@@ -3,7 +3,7 @@
 # Seriales verificados 2026-12-07 con `python tools/verify_discs.py --root "<carpeta de tus discos>"`.
 
 [collection]
-name = "Syphon Filter Recomped"
+name = "Syphon Filter Collection"
 framework = "psxrecomp"
 
 [[game]]

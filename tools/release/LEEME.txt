@@ -1,4 +1,4 @@
-SYPHON FILTER RECOMPED
+SYPHON FILTER COLLECTION
 ======================
 
 Syphon Filter 1, 2 y 3 (PlayStation, USA) recompilados a nativo para Windows,
@@ -20,8 +20,8 @@ REQUISITOS
 
 CÓMO JUGAR
   1. Descomprime esta carpeta donde quieras, con una ruta corta (por ejemplo
-     C:\Juegos\SyphonFilterRecomped).
-  2. Abre SyphonFilterRecomped.exe.
+     C:\Juegos\SyphonFilterCollection).
+  2. Abre SyphonFilterCollection.exe.
      Si Windows muestra "Windows protegió tu PC" (SmartScreen), es porque el
      programa no tiene firma digital: aprieta "Más información" y "Ejecutar de
      todas formas".
@@ -58,7 +58,7 @@ DÓNDE QUEDAN TUS COSAS
 
 SI UN JUEGO SE CAE
 El launcher muestra una pantalla con el error. Aprieta "Copiar reporte" y pégalo
-al reportar el problema en https://github.com/MatiasSeb/Syphon-Filtered-Recomp/issues, diciendo qué estabas haciendo.
+al reportar el problema en https://github.com/MatiasSeb/Syphon-Filter-Collection/issues, diciendo qué estabas haciendo.
 
 Proyecto gratuito y NO comercial. Syphon Filter es marca de Sony Interactive
 Entertainment; este proyecto no está afiliado a Sony ni a Bend Studio.

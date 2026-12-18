@@ -5,4 +5,4 @@ se escribe en CHANGELOG.md, no aquí.
 -->
 {{NOVEDADES}}
 
-**Instalar / Install:** descarga el zip, descomprímelo, abre `SyphonFilterRecomped.exe`, elige la carpeta con tus discos y aprieta INSTALAR. Necesitas tus propios discos (USA: SCUS-94240, SCUS-94451/94492, SCUS-94640; no se incluyen); ver el README. / Unzip, open `SyphonFilterRecomped.exe`, pick your discs folder and click INSTALL (INSTALAR). You need your own discs (not included); see the README.
+**Instalar / Install:** descarga el zip, descomprímelo, abre `SyphonFilterCollection.exe`, elige la carpeta con tus discos y aprieta INSTALAR. Necesitas tus propios discos (USA: SCUS-94240, SCUS-94451/94492, SCUS-94640; no se incluyen); ver el README. / Unzip, open `SyphonFilterCollection.exe`, pick your discs folder and click INSTALL (INSTALAR). You need your own discs (not included); see the README.

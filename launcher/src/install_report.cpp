@@ -7,7 +7,7 @@
 namespace {
 
 const char* kBugReportBase =
-    "https://github.com/MatiasSeb/Syphon-Filtered-Recomp/issues/new?template=bug_report.yml";
+    "https://github.com/MatiasSeb/Syphon-Filter-Collection/issues/new?template=bug_report.yml";
 
 char fold(char c) {
     if (c == '\\') return '/';
@@ -18,7 +18,7 @@ char fold(char c) {
 
 std::string InstallReport::text() const {
     std::ostringstream o;
-    o << "Syphon Filter Recomped - falló la instalación\n";
+    o << "Syphon Filter Collection - falló la instalación\n";
     if (!version.empty()) o << "Versión: " << version << "\n";
     if (!game.empty()) o << "Juego: " << game << "\n";
     if (!step.empty()) o << "Paso: " << step << "\n";

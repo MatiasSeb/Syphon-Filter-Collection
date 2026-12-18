@@ -1,4 +1,4 @@
-# Syphon Filter Recomped
+# Syphon Filter Collection
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
@@ -20,7 +20,7 @@ Basado en [PSXRecomp](https://github.com/mstan/psxrecomp) (fork
 **English:** Unofficial native Windows ports of Syphon Filter 1, 2 and 3 (PS1, USA), made by
 static recompilation, with true 1:1 mouse aiming, widescreen and up to 4× internal
 resolution. **No game data is included: you need your own discs.** Download the zip from
-[Releases](../../releases), run `SyphonFilterRecomped.exe`, pick the folder with your `.cue`
+[Releases](../../releases), run `SyphonFilterCollection.exe`, pick the folder with your `.cue`
 files, click INSTALAR (install) on each game and then JUGAR (play). The game is generated and
 compiled on your PC from your own disc. Free and non-commercial.
 
@@ -49,9 +49,9 @@ Discos (USA, `.cue/.bin`): Syphon Filter v1.1 `SCUS-94240` · Syphon Filter 2 di
 
 Requisitos: Windows 10/11 de 64 bits, GPU con OpenGL, ~2 GB libres e internet la primera vez.
 
-1. Baja `SyphonFilterRecomped-v<versión>-windows-x64.zip` desde [Releases](../../releases) y
-   descomprímelo en una ruta corta (por ejemplo `C:\Juegos\SyphonFilterRecomped`).
-2. Abre `SyphonFilterRecomped.exe`. Si Windows muestra SmartScreen: *Más información* →
+1. Baja `SyphonFilterCollection-v<versión>-windows-x64.zip` desde [Releases](../../releases) y
+   descomprímelo en una ruta corta (por ejemplo `C:\Juegos\SyphonFilterCollection`).
+2. Abre `SyphonFilterCollection.exe`. Si Windows muestra SmartScreen: *Más información* →
    *Ejecutar de todas formas* (el exe no tiene firma digital).
 3. **Carpeta de mis discos...** → elige la carpeta con tus `.cue/.bin`. El launcher
    reconoce cada disco por su serial (SF1 v1.1, SF2 discos 1 y 2, SF3).
@@ -83,7 +83,7 @@ issue. No adjuntes discos, BIOS ni partes de los juegos.
    todo desde cero con `tools/build_release.sh`, arma el zip con su `.sha256` y **publica el
    release** con esa sección del changelog como notas. Sin sección, no se publica.
 
-En local, lo mismo: `bash tools/build_release.sh` → `dist/SyphonFilterRecomped-v<versión>-windows-x64.zip`
+En local, lo mismo: `bash tools/build_release.sh` → `dist/SyphonFilterCollection-v<versión>-windows-x64.zip`
 (el empaquetado revisa que no vaya nada de Sony ni rutas locales). Cada push a `main` también
 deja el zip como *artifact* del workflow, para probarlo antes de publicar.
 
@@ -94,8 +94,8 @@ ninja, python, pillow), git, y tus discos de SF1 (v1.1), SF2 (discos 1 y 2) y SF
 formato `.cue/.bin`.
 
 ```bash
-git clone --recursive https://github.com/MatiasSeb/Syphon-Filtered-Recomp.git
-cd Syphon-Filtered-Recomp
+git clone --recursive https://github.com/MatiasSeb/Syphon-Filter-Collection.git
+cd Syphon-Filter-Collection
 bash tools/setup_dev.sh                              # filtro de git: tus rutas de discos no se commitean
 bash tools/apply_psxrecomp_patch.sh                  # cambios locales del runtime
 python tools/verify_discs.py --root "<carpeta con tus discos>"
@@ -105,7 +105,7 @@ tools/mingw.sh cmake -S launcher -B launcher/build -G Ninja -DCMAKE_BUILD_TYPE=R
 tools/mingw.sh cmake --build launcher/build
 ```
 
-Después abre `launcher/build/SyphonFilterRecomped.exe`.
+Después abre `launcher/build/SyphonFilterCollection.exe`.
 
 Tests (no necesitan los discos; en Linux también corren):
 

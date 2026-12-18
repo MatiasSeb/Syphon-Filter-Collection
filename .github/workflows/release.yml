@@ -59,7 +59,7 @@ jobs:
       - name: Subir el zip como artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SyphonFilterRecomped-windows-x64
+          name: SyphonFilterCollection-windows-x64
           path: |
             dist/*.zip
             dist/*.zip.sha256
@@ -70,10 +70,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="$(tr -d ' \r\n' < VERSION)"
-          zip="dist/SyphonFilterRecomped-v$v-windows-x64.zip"
+          zip="dist/SyphonFilterCollection-v$v-windows-x64.zip"
           # Notas: la sección "## v$v" de CHANGELOG.md + la línea de instalación.
           tools/mingw.sh python -I tools/release_notes.py "$v" > notes.md
-          title="Syphon Filter Recomped ${GITHUB_REF_NAME}"
+          title="Syphon Filter Collection ${GITHUB_REF_NAME}"
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             # Ya existía (p. ej. un borrador): se actualiza y se publica.
             gh release upload "${GITHUB_REF_NAME}" "$zip" "$zip.sha256" --clobber

@@ -473,7 +473,7 @@ void Installer::log_environment(const Collection& c, const GameEntry& g, const s
     std::ifstream vf(c.root / "VERSION");
     std::string ver;
     std::getline(vf, ver);
-    log("Syphon Filter Recomped " + ver + " - instalando " + g.title);
+    log("Syphon Filter Collection " + ver + " - instalando " + g.title);
     const std::string folder = shown(c.root);
     log("Carpeta: " + folder + " (" + std::to_string(path_to_utf8(c.root).size()) + " caracteres)");
     const std::string fsname = volume_fs(c.root);

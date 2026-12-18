@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Arma el release de Syphon Filter Recomped: dist/SyphonFilterRecomped/ + .zip.
+# Arma el release de Syphon Filter Collection: dist/SyphonFilterCollection/ + .zip.
 #
 # Modelo "setup-host" de PSXRecomp (psxrecomp/docs/GAME_PROJECT_SETUP.md): el zip NO trae
 # código generado de los juegos, ni discos, ni BIOS, ni builds. Trae el launcher, los
@@ -12,12 +12,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 VERSION="$(tr -d ' \r\n' < VERSION)"
-NAME="SyphonFilterRecomped"
+NAME="SyphonFilterCollection"
 DIST="$ROOT/dist"
 OUT="$DIST/$NAME"
 MINGW_BIN="${MINGW_BIN:-/c/msys64/mingw64/bin}"
 
-echo "== Syphon Filter Recomped $VERSION"
+echo "== Syphon Filter Collection $VERSION"
 rm -rf "$OUT" "$DIST/$NAME-$VERSION.zip" "$DIST/$NAME-v$VERSION-windows-x64.zip"
 mkdir -p "$OUT"
 

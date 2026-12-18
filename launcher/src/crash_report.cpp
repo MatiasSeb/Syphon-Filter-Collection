@@ -47,7 +47,7 @@ std::string json_field(const std::string& j, const char* key) {
 
 std::string CrashInfo::summary() const {
     std::ostringstream o;
-    o << "Syphon Filter Recomped - reporte de error\n";
+    o << "Syphon Filter Collection - reporte de error\n";
     if (exit_code != 0) {
         char hex[32];
         std::snprintf(hex, sizeof hex, "0x%08llX", (unsigned long long)exit_code & 0xFFFFFFFFull);

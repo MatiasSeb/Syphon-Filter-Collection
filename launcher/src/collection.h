@@ -43,7 +43,7 @@ inline constexpr const char* kShareKeys[kShareCount] = {"video", "audio", "contr
 
 struct Collection {
     std::filesystem::path root;        // carpeta que contiene collection.toml
-    std::string name = "Syphon Filter Recomped";
+    std::string name = "Syphon Filter Collection";
     std::vector<GameEntry> games;
     std::string lang = "auto";         // idioma del launcher: auto (Windows), es, en
     bool check_updates = true;         // avisar si hay una versión nueva en GitHub
