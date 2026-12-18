@@ -1,5 +1,7 @@
 # Syphon Filter Recomped
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 Recompilación estática no oficial de **Syphon Filter 1, 2 y 3** (PlayStation, USA) a nativo
 para Windows, con un launcher propio y **mira con mouse 1:1** (raw input, no un stick emulado).
 

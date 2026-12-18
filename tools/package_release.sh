@@ -26,7 +26,7 @@ LB="$ROOT/launcher/build"
 [[ -f "$LB/$NAME.exe" ]] || { echo "falta $LB/$NAME.exe: compila el launcher primero"; exit 1; }
 cp "$LB/$NAME.exe" "$OUT/"
 cp -r "$LB/fonts" "$LB/res" "$OUT/"
-cp collection.toml VERSION "$OUT/"
+cp collection.toml VERSION recomplauncher.json "$OUT/"   # recomplauncher.json: RecompLauncher lo lee junto al exe
 cp LICENSE "$OUT/LICENSE.txt"
 cp THIRD_PARTY.md "$OUT/THIRD-PARTY-NOTICES.txt"
 cp tools/release/LEEME.txt "$OUT/LEEME.txt"

@@ -35,6 +35,7 @@
 #include "stb_image.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <ctime>
 #include <fstream>
@@ -327,9 +328,184 @@ std::string pad_source_label(const std::string& s) {
     return s;
 }
 
+#ifdef _WIN32
+// Lo que hace Jugar, desde la ventana o desde RecompLauncher (--play).
+HANDLE start_game(const Collection& c, GameEntry& g, std::string& err) {
+    // Instalaciones anteriores a este arreglo: si el juego tiene el keybinds.ini de
+    // fábrica, se le ponen los controles del launcher (o los del perfil compartido).
+    ensure_launcher_controls(g, c.share[kShareControls] ? shared_source(c, g) : nullptr);
+    save_players(g, load_game_settings(g).controls.players, err);
+    save_comfort(g, load_game_settings(g).comfort, err);   // apaga la carga rápida en instalaciones viejas
+    prepare_play(g);   // disco y memory cards del jugador en el settings.toml del juego
+    return launch_game(g, c.texture_dump, err);
+}
+
+// Modo sin ventana para RecompLauncher (recomplauncher.json en la raíz del release):
+//   --prepare --sf1=<cue> --sf2-disc1=<cue> --sf2-disc2=<cue> --sf3=<cue>
+//       compila los juegos que traen disco; imprime "progress <0-1> <texto>".
+//   --play=<id> [--disc1=<cue> --disc2=<cue>]
+//       abre el juego y espera a que se cierre; devuelve su código de salida.
+// Devuelve false si no hay ninguna de esas opciones (se abre la ventana de siempre).
+std::string arg_value(int argc, char** argv, const std::string& key) {
+    for (int i = 1; i < argc; ++i)
+        if (std::string(argv[i]).rfind(key + "=", 0) == 0) return std::string(argv[i]).substr(key.size() + 1);
+    return {};
+}
+
+void say(const std::string& line) {
+    std::printf("%s\n", line.c_str());
+    std::fflush(stdout);
+}
+
+// Discos del jugador para un juego; false (y wrong-input) si no son los correctos.
+bool take_discs(const Collection& c, GameEntry& g, const std::vector<std::string>& paths,
+                const std::vector<std::string>& input_ids) {
+    g.user_discs = paths;
+    refresh_game(c, g);
+    for (size_t i = 0; i < g.discs.size() && i < input_ids.size(); ++i) {
+        const DiscStatus& d = g.discs[i];
+        if (d.ok()) continue;
+        std::string why = d.probe.readable ? "This disc is " + d.probe.serial + ", not " + d.expected_serial + "."
+                                           : (d.probe.error.empty() ? "Could not read this disc." : d.probe.error);
+        say("wrong-input " + input_ids[i] + " " + why + " Pick the .cue of " + g.title + " (USA).");
+        return false;
+    }
+    return true;
+}
+
+bool is_cli(int argc, char** argv) {
+    for (int i = 1; i < argc; ++i)
+        if (std::string(argv[i]) == "--prepare") return true;
+    return !arg_value(argc, argv, "--play").empty();
+}
+
+int run_cli(int argc, char** argv, Collection& c, const fs::path& state_file) {
+    const std::string play_id = arg_value(argc, argv, "--play");
+    if (c.games.empty()) {
+        say("collection.toml not found next to the launcher.");
+        return 1;
+    }
+    const std::string version = tl::trim(tl::read_first_line(c.root / "VERSION"));
+
+    if (!play_id.empty()) {
+        for (auto& g : c.games) {
+            if (g.id != play_id) continue;
+            std::vector<std::string> discs;
+            for (const char* k : {"--disc1", "--disc2"})
+                if (!arg_value(argc, argv, k).empty()) discs.push_back(arg_value(argc, argv, k));
+            if (!discs.empty() && discs != g.user_discs) {
+                g.user_discs = discs;
+                save_state(state_file, c);
+            }
+            refresh_game(c, g);
+            if (!g.installed()) {
+                say(g.title + " is not built yet. Set it up again from its page.");
+                return 1;
+            }
+            std::string err;
+            HANDLE proc = start_game(c, g, err);
+            if (!proc) {
+                say(err);
+                return 1;
+            }
+            g.last_played = (long long)std::time(nullptr);
+            WaitForSingleObject(proc, INFINITE);
+            g.play_seconds += std::max(0LL, (long long)std::time(nullptr) - g.last_played);
+            DWORD code = 0;
+            GetExitCodeProcess(proc, &code);
+            CloseHandle(proc);
+            save_state(state_file, c);
+            return (int)code;
+        }
+        say("Unknown game: " + play_id);
+        return 1;
+    }
+
+    // --prepare: un juego por disco recibido; los ya compilados con esta versión y estos
+    // discos se saltan ("Already built"), como pide RecompLauncher en cada release nuevo.
+    struct Job { int gi; std::vector<std::string> discs, ids; };
+    std::vector<Job> jobs;
+    for (size_t gi = 0; gi < c.games.size(); ++gi) {
+        const GameEntry& g = c.games[gi];
+        Job j{(int)gi, {}, {}};
+        const size_t n = g.serials.size();
+        for (size_t d = 0; d < n; ++d) {
+            const std::string id = n == 1 ? g.id : g.id + "-disc" + std::to_string(d + 1);
+            const std::string v = arg_value(argc, argv, "--" + id);
+            if (v.empty()) break;
+            j.discs.push_back(v);
+            j.ids.push_back(id);
+        }
+        if (j.discs.size() == n) jobs.push_back(j);
+    }
+    if (jobs.empty()) {
+        say("No disc was given: nothing to build.");
+        return 1;
+    }
+    for (auto& j : jobs)
+        if (!take_discs(c, c.games[j.gi], j.discs, j.ids)) return 2;
+    save_state(state_file, c);
+
+    auto stamp_of = [&](const Job& j) {
+        std::string s = version;
+        for (const auto& d : j.discs) s += "\n" + d;
+        return s;
+    };
+    auto stamp_file = [&](const GameEntry& g) { return g.project / "build-release" / "recomplauncher-build.txt"; };
+    int built = 0;
+    for (size_t k = 0; k < jobs.size(); ++k) {
+        GameEntry& g = c.games[jobs[k].gi];
+        const std::string want = stamp_of(jobs[k]);
+        std::ifstream sf(stamp_file(g), std::ios::binary);
+        const std::string have((std::istreambuf_iterator<char>(sf)), std::istreambuf_iterator<char>());
+        sf.close();
+        if (g.installed() && have == want) continue;
+        std::error_code ec;
+        fs::remove(stamp_file(g), ec);   // una compilación cortada no queda como terminada
+
+        Installer inst;
+        if (!inst.start(c, jobs[k].gi)) {
+            say("Could not start building " + g.title + ".");
+            return 1;
+        }
+        std::string last;
+        auto quiet_since = std::chrono::steady_clock::now();
+        for (;;) {
+            const Installer::State st = inst.snapshot();
+            char line[512];
+            const float pct = ((float)k + st.pct) / (float)jobs.size();
+            std::snprintf(line, sizeof line, "progress %.3f %s: %s", pct, g.title.c_str(), st.message.c_str());
+            const auto now = std::chrono::steady_clock::now();
+            if (line != last || now - quiet_since > std::chrono::minutes(5)) {   // RecompLauncher corta tras 1 h sin salida
+                say(line);
+                last = line;
+                quiet_since = now;
+            }
+            if (st.done) {
+                if (!st.ok) {
+                    for (const auto& l : st.log_tail) say(l);
+                    if (st.exit_code == 3)   // psxrecomp_cli EXIT_VERIFY: otra revisión del disco
+                        say("wrong-input " + jobs[k].ids[0] + " " + st.error);
+                    else
+                        say(g.title + ": " + st.error + " Log: " + st.log_file);
+                    return st.exit_code ? st.exit_code : 1;
+                }
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        }
+        refresh_game(c, g);
+        std::ofstream(stamp_file(g), std::ios::binary) << want;
+        ++built;
+    }
+    say(built ? "progress 1 Ready to play" : "progress 1 Already built");
+    return 0;
+}
+#endif
+
 }  // namespace
 
-int main(int, char**) {
+int main(int argc, char** argv) {
     const char* base = SDL_GetBasePath();
     const fs::path exe_dir = utf8_to_path(base ? base : ".");
 
@@ -344,7 +520,8 @@ int main(int, char**) {
         app_version = tl::trim(tl::read_first_line(collection.root / "VERSION"));
         load_state(state_file, collection);
         set_lang(lang_from_setting(collection.lang));
-        if (collection.check_updates) {
+        // Bajo RecompLauncher (RECOMPLAUNCHER=1) las actualizaciones las trae él.
+        if (collection.check_updates && !SDL_getenv("RECOMPLAUNCHER")) {
             start_update_check("MatiasSeb/Syphon-Filtered-Recomp", app_version);
         }
         for (auto& g : collection.games) refresh_game(collection, g);   // discos del jugador
@@ -360,6 +537,9 @@ int main(int, char**) {
         }
         save_state(state_file, collection);
     }
+#ifdef _WIN32
+    if (is_cli(argc, argv)) return run_cli(argc, argv, collection, state_file);
+#endif
 
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
         std::fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
@@ -552,13 +732,7 @@ int main(int, char**) {
     auto play = [&](GameEntry& g) {
 #ifdef _WIN32
         std::string err;
-        // Instalaciones anteriores a este arreglo: si el juego tiene el keybinds.ini de
-        // fábrica, se le ponen los controles del launcher (o los del perfil compartido).
-        ensure_launcher_controls(g, collection.share[kShareControls] ? shared_source(collection, g) : nullptr);
-        save_players(g, load_game_settings(g).controls.players, err);
-        save_comfort(g, load_game_settings(g).comfort, err);   // apaga la carga rápida en instalaciones viejas
-        prepare_play(g);   // disco y memory cards del jugador en el settings.toml del juego
-        HANDLE proc = launch_game(g, collection.texture_dump, err);
+        HANDLE proc = start_game(collection, g, err);
         if (!proc) { message = err; return; }
         g.last_played = (long long)std::time(nullptr);
         g.session_start = g.last_played;   // si el launcher se cierra, se cuenta al volver

@@ -326,14 +326,20 @@ int Installer::run_process(const std::wstring& cmd, const std::wstring& cwd, int
 
 bool Installer::ensure_toolchain() {
     const fs::path local = env_path(L"LOCALAPPDATA");
-    const fs::path cache = local / "retcomm" / "toolchains" / "cmake-clang-v1";
+    // Desde RecompLauncher todo se escribe dentro de su carpeta de datos (la caché no va a
+    // los respaldos de partidas); fuera de él, la caché compartida de retcomm.
+    const fs::path rl_data = env_path(L"RECOMPLAUNCHER_DATA");
+    const fs::path cache = rl_data.empty() ? local / "retcomm" / "toolchains" / "cmake-clang-v1"
+                                           : rl_data / "cache" / "toolchains" / "cmake-clang-v1";
     fs::path pack = find_pack(env_path(L"RETCOMM_TOOLCHAIN_DIR"));
     if (pack.empty()) pack = find_pack(cache);
-    if (pack.empty()) pack = find_pack(local / "psxrecomp" / "toolchains" / "cmake-clang-v1");
     // Mismas rutas que psxrecomp/tools/toolchain_pack.py (install.sh usa ~/.local/share).
     const fs::path share = env_path(L"USERPROFILE") / ".local" / "share";
-    if (pack.empty()) pack = find_pack(share / "retcomm" / "toolchains" / "cmake-clang-v1");
-    if (pack.empty()) pack = find_pack(share / "psxrecomp" / "toolchains" / "cmake-clang-v1");
+    if (rl_data.empty()) {
+        if (pack.empty()) pack = find_pack(local / "psxrecomp" / "toolchains" / "cmake-clang-v1");
+        if (pack.empty()) pack = find_pack(share / "retcomm" / "toolchains" / "cmake-clang-v1");
+        if (pack.empty()) pack = find_pack(share / "psxrecomp" / "toolchains" / "cmake-clang-v1");
+    }
     if (pack.empty()) {
         set_phase(kToolchain, 0, T("Descargando herramientas de compilación (~200 MB, una sola vez)..."));
         log(std::string("Toolchain fijado: cmake-clang-v1 ") + kToolchainVersion);

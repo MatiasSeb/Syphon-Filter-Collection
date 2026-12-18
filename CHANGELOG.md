@@ -7,9 +7,11 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 ## Sin publicar
 
 ### Añadido
+- **Instalable desde [RecompLauncher](https://recomplauncher.com)**: el zip trae `recomplauncher.json`. RecompLauncher pide el disco de cada juego, lo revisa, compila el juego y lo abre con Jugar, como un juego más de su biblioteca. Por debajo, el launcher acepta `--prepare` (compilar sin ventana) y `--play=sf1|sf2|sf3`. Abierto desde RecompLauncher, no busca versiones nuevas (las trae RecompLauncher) y guarda las herramientas de compilación dentro de su carpeta de datos.
 - **Más atajos de mando en el launcher**: X abre Partidas desde la biblioteca, Start juega desde Configurar, Select cancela al asignar un botón del mando, y la barra lateral muestra los botones. Elegir carpetas o archivos (discos, importar y exportar) sigue pidiendo mouse, porque abre las ventanas de Windows.
 
 ### Added (English)
+- **Installable from [RecompLauncher](https://recomplauncher.com)**: the zip ships `recomplauncher.json`. RecompLauncher asks for each game's disc, checks it, builds the game and starts it with Play, like any other game in its library. Underneath, the launcher accepts `--prepare` (build with no window) and `--play=sf1|sf2|sf3`. Started from RecompLauncher, it skips its own update check (RecompLauncher brings updates) and keeps the build tools inside RecompLauncher's data folder.
 - **More gamepad shortcuts in the launcher**: X opens Saves from the library, Start plays from Configure, Select cancels while assigning a gamepad button, and the sidebar shows the buttons. Picking folders or files (discs, import and export) still needs the mouse, since it opens Windows dialogs.
 
 ## v0.3.2 — 2026-12-15

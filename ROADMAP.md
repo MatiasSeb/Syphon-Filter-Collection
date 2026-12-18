@@ -37,6 +37,9 @@ de que funcione.
 - [ ] Estadísticas por juego (misiones completadas, precisión, tiempo) leídas de la
       memoria del juego.
 
+- [x] Instalable desde RecompLauncher (`recomplauncher.json`, `--prepare`, `--play`), para llegar a más testers.
+      Falta: probarlo de punta a punta en RecompLauncher y enviar el repo en recomplauncher.com/submit.
+
 ## Más adelante
 
 - Saltar diálogos con una tecla (necesita investigar cómo los avanza cada juego).
