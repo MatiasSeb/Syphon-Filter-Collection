@@ -229,7 +229,14 @@ int assign_discs_from_folder(Collection& c, const fs::path& dir) {
         if (!it->is_regular_file(ec)) continue;
         std::string ext = path_to_utf8(it->path().extension());
         std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char ch) { return (char)std::tolower(ch); });
-        if (ext != ".cue") continue;
+        // Un .bin/.img con su .cue al lado ya entra por el .cue.
+        const bool image = ext == ".bin" || ext == ".img";   // .iso: sin el audio del disco, no sirve
+        if (ext != ".cue" && ext != ".chd" && !image) continue;
+        if (image) {
+            fs::path cue = it->path();
+            cue.replace_extension(".cue");
+            if (fs::exists(cue, ec)) continue;
+        }
         const std::string p = path_to_utf8(it->path());
         const DiscProbe probe = probe_disc(p);
         if (probe.readable && !probe.serial.empty()) found.emplace_back(probe.serial, p);

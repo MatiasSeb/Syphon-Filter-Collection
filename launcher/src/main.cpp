@@ -367,7 +367,7 @@ bool take_discs(const Collection& c, GameEntry& g, const std::vector<std::string
         if (d.ok()) continue;
         std::string why = d.probe.readable ? "This disc is " + d.probe.serial + ", not " + d.expected_serial + "."
                                            : (d.probe.error.empty() ? "Could not read this disc." : d.probe.error);
-        say("wrong-input " + input_ids[i] + " " + why + " Pick the .cue of " + g.title + " (USA).");
+        say("wrong-input " + input_ids[i] + " " + why + " Pick your disc of " + g.title + " (USA).");
         return false;
     }
     return true;
@@ -1382,8 +1382,8 @@ int main(int argc, char** argv) {
                     nullptr, window, def.empty() ? nullptr : def.c_str(), false);
             }
             if (any_missing) ImGui::PopStyleColor();
-            ImGui::SetItemTooltip(T("Elige la carpeta donde tienes tus .cue/.bin: el launcher reconoce "
-                                  "cada disco por su serial."));
+            ImGui::SetItemTooltip(T("Elige la carpeta donde tienes tus discos (.cue/.bin, .chd o .img): el launcher "
+                                  "reconoce cada disco por su serial."));
             ImGui::SameLine(0, 18 * ui);
             if (ImGui::Checkbox(T("Cerrar el launcher al abrir un juego"), &collection.close_on_play))
                 save_state(state_file, collection);

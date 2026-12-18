@@ -60,6 +60,8 @@ mkdir -p "$EM"
 for e in psxrecomp-game psxrecomp-bios psxrecomp-analyze; do
     cp "$ROOT/build-recompiler/$e.exe" "$EM/"
 done
+# libchdr.dll: discos .chd (psxrecomp_cli los verifica con ella y el launcher lee su serial).
+cp "$ROOT/build-recompiler/libchdr.dll" "$EM/"
 for d in libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll; do
     cp "$MINGW_BIN/$d" "$EM/"
 done

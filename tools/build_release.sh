@@ -21,7 +21,7 @@ bash tools/apply_psxrecomp_patch.sh
 
 echo "== 1. emitters"
 "$M" cmake -S psxrecomp/recompiler -B build-recompiler -G Ninja -DCMAKE_BUILD_TYPE=Release
-"$M" cmake --build build-recompiler --target psxrecomp-game psxrecomp-bios psxrecomp-analyze -j"$JOBS"
+"$M" cmake --build build-recompiler --target psxrecomp-game psxrecomp-bios psxrecomp-analyze chdr -j"$JOBS"
 
 echo "== 2. OpenBIOS -> C"
 (cd psxrecomp && PSXRECOMP_BIOS_BUILD=../build-recompiler "$M" bash tools/regen_bios.sh --config bios/OpenBIOS.toml)

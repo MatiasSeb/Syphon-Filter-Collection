@@ -44,6 +44,12 @@ if(SFC_BUILD_TESTS)
     target_compile_features(test_players PRIVATE cxx_std_20)   # como el launcher (u8string)
     add_test(NAME players COMMAND test_players)
 
+    # Serial del disco en cada formato (.cue/.bin, .bin/.img sueltos, .iso), con imágenes sintéticas.
+    add_executable(test_disc_probe tests/test_disc_probe.cpp launcher/src/disc_probe.cpp launcher/src/i18n.cpp)
+    target_include_directories(test_disc_probe PRIVATE launcher/src)
+    target_compile_features(test_disc_probe PRIVATE cxx_std_20)
+    add_test(NAME disc_probe COMMAND test_disc_probe)
+
     # Controles: teclas y botones del mando repetidos (se marcan en amarillo).
     add_executable(test_bindings tests/test_bindings.cpp launcher/src/bindings.cpp)
     target_include_directories(test_bindings PRIVATE launcher/src)

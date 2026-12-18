@@ -6,60 +6,179 @@
   "inputs": [
     {
       "id": "sf1",
-      "label": "Syphon Filter (USA v1.1, SCUS-94240): pick the .cue file, with its .bin beside it.",
-      "formats": [{ "type": "file", "extensions": ["cue"] }],
-      "check": { "ids": ["SCUS-94240"] }
+      "label": "Syphon Filter (USA, v1.1 / Greatest Hits, SCUS-94240)",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "cue",
+            "bin",
+            "img",
+            "chd"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "SCUS-94240"
+        ]
+      },
+      "help": "Your own dump as .cue/.bin, .chd or .img. An .iso or .pbp won't work: they leave out the disc's audio and video.",
+      "dumps": [
+        {
+          "name": "USA v1.1",
+          "size": 733506480,
+          "crc32": "3e270096"
+        }
+      ]
     },
     {
       "id": "sf2-disc1",
-      "label": "Syphon Filter 2, Disc 1 (USA, SCUS-94451): pick the .cue file.",
+      "label": "Syphon Filter 2, Disc 1 (USA, SCUS-94451)",
       "role": "disc",
-      "formats": [{ "type": "file", "extensions": ["cue"] }],
-      "check": { "ids": ["SCUS-94451"] }
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "cue",
+            "bin",
+            "img",
+            "chd"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "SCUS-94451"
+        ]
+      },
+      "help": "Your own dump as .cue/.bin, .chd or .img. An .iso or .pbp won't work: they leave out the disc's audio and video.",
+      "dumps": [
+        {
+          "name": "USA Disc 1",
+          "size": 732723264,
+          "crc32": "92a84c22"
+        }
+      ]
     },
     {
       "id": "sf2-disc2",
-      "label": "Syphon Filter 2, Disc 2 (USA, SCUS-94492): pick the .cue file.",
+      "label": "Syphon Filter 2, Disc 2 (USA, SCUS-94492)",
       "role": "disc",
-      "formats": [{ "type": "file", "extensions": ["cue"] }],
-      "check": { "ids": ["SCUS-94492"] }
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "cue",
+            "bin",
+            "img",
+            "chd"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "SCUS-94492"
+        ]
+      },
+      "help": "Your own dump as .cue/.bin, .chd or .img. An .iso or .pbp won't work: they leave out the disc's audio and video.",
+      "dumps": [
+        {
+          "name": "USA Disc 2",
+          "size": 737784768,
+          "crc32": "aecba0bc"
+        }
+      ]
     },
     {
       "id": "sf3",
-      "label": "Syphon Filter 3 (USA, SCUS-94640): pick the .cue file, with its .bin beside it.",
-      "formats": [{ "type": "file", "extensions": ["cue"] }],
-      "check": { "ids": ["SCUS-94640"] }
+      "label": "Syphon Filter 3 (USA, SCUS-94640)",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "cue",
+            "bin",
+            "img",
+            "chd"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "SCUS-94640"
+        ]
+      },
+      "help": "Your own dump as .cue/.bin, .chd or .img. An .iso or .pbp won't work: they leave out the disc's audio and video.",
+      "dumps": [
+        {
+          "name": "USA",
+          "size": 691530336,
+          "crc32": "3656471f"
+        }
+      ]
     }
   ],
-  "saves": ["{install}/games/sf1/saves", "{install}/games/sf2/saves", "{install}/games/sf3/saves"],
+  "saves": [
+    "{install}/games/sf1/saves",
+    "{install}/games/sf2/saves",
+    "{install}/games/sf3/saves"
+  ],
   "games": [
     {
       "id": "sf1",
       "name": "Syphon Filter",
-      "args": ["--play=sf1", "--disc1={input:sf1}"],
-      "inputs": ["sf1"],
-      "saves": ["{install}/games/sf1/saves"]
+      "args": [
+        "--play=sf1",
+        "--disc1={input:sf1}"
+      ],
+      "inputs": [
+        "sf1"
+      ],
+      "saves": [
+        "{install}/games/sf1/saves"
+      ]
     },
     {
       "id": "sf2",
       "name": "Syphon Filter 2",
-      "args": ["--play=sf2", "--disc1={input:sf2-disc1}", "--disc2={input:sf2-disc2}"],
-      "inputs": ["sf2-disc1", "sf2-disc2"],
-      "saves": ["{install}/games/sf2/saves"]
+      "args": [
+        "--play=sf2",
+        "--disc1={input:sf2-disc1}",
+        "--disc2={input:sf2-disc2}"
+      ],
+      "inputs": [
+        "sf2-disc1",
+        "sf2-disc2"
+      ],
+      "saves": [
+        "{install}/games/sf2/saves"
+      ]
     },
     {
       "id": "sf3",
       "name": "Syphon Filter 3",
-      "args": ["--play=sf3", "--disc1={input:sf3}"],
-      "inputs": ["sf3"],
-      "saves": ["{install}/games/sf3/saves"]
+      "args": [
+        "--play=sf3",
+        "--disc1={input:sf3}"
+      ],
+      "inputs": [
+        "sf3"
+      ],
+      "saves": [
+        "{install}/games/sf3/saves"
+      ]
     }
   ],
   "start": {
-    "program": ["SyphonFilterCollection.exe"]
+    "program": [
+      "SyphonFilterCollection.exe"
+    ]
   },
   "prepare": {
-    "program": ["SyphonFilterCollection.exe"],
+    "program": [
+      "SyphonFilterCollection.exe"
+    ],
     "args": [
       "--prepare",
       "--sf1={input:sf1}",
@@ -70,6 +189,11 @@
     "label": "Building the game from your disc (10 to 20 minutes per game)"
   },
   "system": {
-    "windows": { "version": "10", "graphics": { "opengl": "3.3" } }
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "opengl": "3.3"
+      }
+    }
   }
 }

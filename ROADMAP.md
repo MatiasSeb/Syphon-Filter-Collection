@@ -11,8 +11,8 @@ botones de mando repetidos marcados, aceleración opcional para trackpad, y erro
 que dicen por qué fallaron (con el reporte ya lleno para GitHub). Antes, en la v0.3.0: packs de texturas HD, PGXP (experimental), filtro CRT con curvatura y máscara de fósforo, y
 sin la carga rápida que daba tirones. Antes, en la v0.2.1: versus local, mando en el jugador 1,
 exportar partidas, guardar texturas y botón de reportes. Releases automáticos (GitHub Actions)
-con notas desde `CHANGELOG.md`. Lo que sigue: probar el versus local con dos mandos reales y la
-v0.5.0 (versus online). Las estadísticas se descartaron el 2026-12-18.
+con notas desde `CHANGELOG.md`. Lo que sigue: la v0.6.0 (Steam Deck, más formatos de disco y
+RecompLauncher completo) y después el versus online. Las estadísticas se descartaron el 2026-12-18.
 
 ## Publicada — v0.3.0 (versus local, contenido y gráficos)
 
@@ -31,7 +31,20 @@ de que funcione.
 | 7 | **Filtro CRT mejorado** (curva de pantalla, máscara de fósforo), como Killer Instinct. | Hoy hay `crt_filter` raw/crt/composite/trinitron y scanlines. Hecho el 2026-12-11 en `patches/psxrecomp`: `crt_curvature` y `crt_mask` en el shader de presentación de OpenGL, con barras en Gráficos; probado en SF1. Solo OpenGL; con interpolación de cuadros no hay curvatura. | **Hecho** (v0.3.0) |
 | 8 | ~~60 FPS reales~~ | Descartada el 2026-12-11 a pedido del autor. | Descartada |
 
-## Después — v0.5.0 (online)
+## Ahora — v0.6.0 (más jugadores: Steam Deck, formatos de disco, RecompLauncher)
+
+Elegida el 2026-12-18, con el juego ya en RecompLauncher (169 descargas el primer día).
+
+| # | Qué | Notas | Estado |
+|---|---|---|---|
+| 1 | **Linux y Steam Deck** | Primero probar el zip de Windows con Proton desde RecompLauncher (que compile con `--prepare` y que juegue); si anda, declararlo y listo. Build nativo de Linux después: el runtime ya usa SDL3, pero el launcher y el instalador tienen partes solo de Windows (`CreateProcess`, `mklink /J`, toolchain de Windows). | Pendiente |
+| 2 | **Big Picture**: con `RECOMPLAUNCHER_MODE=bigpicture` el juego abre en pantalla completa y con los controles de mando. | Complementa la Steam Deck. | Pendiente |
+| 3 | **Todos los formatos de disco de PS1**: `.cue/.bin`, `.chd`, `.iso`, `.img`, `.ccd/.img`, `.pbp`, `.m3u` (SF2). | El runtime de psxrecomp ya lee CHD (`iso_reader.cpp`, libchdr); lo que falta es el launcher (`disc_probe` solo lee `.cue`), `require_cue` en los `game.toml` y los `formats` de `recomplauncher.json`. `.pbp` y `.ecm` hay que ver si el runtime los lee. | Pendiente |
+| 4 | **Sello «verified dump»**: `dumps` con tamaño y CRC32 de Redump de los 4 discos en `recomplauncher.json`. | Solo datos verificados en redump.org, nada inventado. | Pendiente |
+| 5 | **Ajustes dentro de RecompLauncher** (`config` + `settings`): resolución, pantalla ancha, CRT y renderer desde la ficha del juego. | Cada juego tiene su `settings.toml`; cuidar que no choque con lo que escribe nuestro launcher. | Pendiente |
+| 8 | **Dejar de subir el `.sha256`** al release. | RecompLauncher lo tomaba como un build más; GitHub ya publica el SHA-256 de cada archivo. | Pendiente |
+
+## Después — versus online
 
 La v0.4.0 (2026-12-18) trajo RecompLauncher y los atajos de mando del launcher; el online pasa aquí.
 
@@ -40,7 +53,8 @@ La v0.4.0 (2026-12-18) trajo RecompLauncher y los atajos de mando del launcher; 
 - ~~Estadísticas por juego~~: descartadas el 2026-12-18 a pedido del autor (el tiempo jugado ya está en el launcher).
 
 - [x] Instalable desde RecompLauncher (`recomplauncher.json`, `--prepare`, `--play`), para llegar a más testers.
-      Falta: probarlo de punta a punta en RecompLauncher y enviar el repo en recomplauncher.com/submit.
+      En el catálogo desde el 2026-12-18 (ficha `syphon-filtered-recomp`), con informes «Va genial».
+- ~~macOS~~: descartado el 2026-12-18 (Apple dejó OpenGL, el exe habría que firmarlo y no hay Mac para probar).
 
 ## Más adelante
 
@@ -66,6 +80,9 @@ La v0.4.0 (2026-12-18) trajo RecompLauncher y los atajos de mando del launcher; 
 - [x] Marcar los botones de mando repetidos, igual que el teclado (amarillo, con la otra acción en el aviso).
 
 ## Al final
+
+- [ ] Logros con Recomp Achievements (la ficha tiene «Quiero Logros»). Necesita leer la memoria
+      de cada juego (misiones, objetivos), como las estadísticas descartadas: va al final.
 
 - [ ] Ofrecer upstream (a PSXRecomp) los cambios de `patches/psxrecomp/`: rueda y botones
       del mouse configurables, y lo que se sume en la v0.3.0.
