@@ -1,17 +1,18 @@
 # Roadmap — Syphon Filter Recomped
 
-Revisado el 2026-12-11. La arquitectura está en `docs/ARQUITECTURA.md` y lo que ya funciona en
+Revisado el 2026-12-18. La arquitectura está en `docs/ARQUITECTURA.md` y lo que ya funciona en
 el README. Formato **Ahora / Después / Más adelante**. Lo hecho queda al final como registro.
 
-Estado: **v0.3.2** (2026-12-15) en
+Estado: **v0.4.0** (2026-12-18) en
 [MatiasSeb/Syphon-Filtered-Recomp](https://github.com/MatiasSeb/Syphon-Filtered-Recomp/releases):
+instalable desde RecompLauncher y launcher con más atajos de mando. Antes, en la v0.3.2:
 arregla la instalación, que fallaba al compilar porque al zip le faltaba una fuente. Antes, en la v0.3.1:
 botones de mando repetidos marcados, aceleración opcional para trackpad, y errores de instalación
 que dicen por qué fallaron (con el reporte ya lleno para GitHub). Antes, en la v0.3.0: packs de texturas HD, PGXP (experimental), filtro CRT con curvatura y máscara de fósforo, y
 sin la carga rápida que daba tirones. Antes, en la v0.2.1: versus local, mando en el jugador 1,
 exportar partidas, guardar texturas y botón de reportes. Releases automáticos (GitHub Actions)
 con notas desde `CHANGELOG.md`. Lo que sigue: probar el versus local con dos mandos reales y la
-v0.4.0 (versus online, estadísticas y launcher con mando).
+v0.5.0 (versus online). Las estadísticas se descartaron el 2026-12-18.
 
 ## Publicada — v0.3.0 (versus local, contenido y gráficos)
 
@@ -30,12 +31,13 @@ de que funcione.
 | 7 | **Filtro CRT mejorado** (curva de pantalla, máscara de fósforo), como Killer Instinct. | Hoy hay `crt_filter` raw/crt/composite/trinitron y scanlines. Hecho el 2026-12-11 en `patches/psxrecomp`: `crt_curvature` y `crt_mask` en el shader de presentación de OpenGL, con barras en Gráficos; probado en SF1. Solo OpenGL; con interpolación de cuadros no hay curvatura. | **Hecho** (v0.3.0) |
 | 8 | ~~60 FPS reales~~ | Descartada el 2026-12-11 a pedido del autor. | Descartada |
 
-## Después — v0.4.0 (online, estadísticas y mando)
+## Después — v0.5.0 (online)
+
+La v0.4.0 (2026-12-18) trajo RecompLauncher y los atajos de mando del launcher; el online pasa aquí.
 
 - [ ] Versus online con rollback por IP usando `lib/recomp-net` de psxrecomp (como
       Killer Instinct), una vez probado el versus local de la v0.3.0.
-- [ ] Estadísticas por juego (misiones completadas, precisión, tiempo) leídas de la
-      memoria del juego.
+- ~~Estadísticas por juego~~: descartadas el 2026-12-18 a pedido del autor (el tiempo jugado ya está en el launcher).
 
 - [x] Instalable desde RecompLauncher (`recomplauncher.json`, `--prepare`, `--play`), para llegar a más testers.
       Falta: probarlo de punta a punta en RecompLauncher y enviar el repo en recomplauncher.com/submit.

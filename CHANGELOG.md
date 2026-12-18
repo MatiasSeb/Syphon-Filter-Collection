@@ -6,6 +6,8 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+## v0.4.0 — 2026-12-18
+
 ### Añadido
 - **Instalable desde [RecompLauncher](https://recomplauncher.com)**: el zip trae `recomplauncher.json`. RecompLauncher pide el disco de cada juego, lo revisa, compila el juego y lo abre con Jugar, como un juego más de su biblioteca. Por debajo, el launcher acepta `--prepare` (compilar sin ventana) y `--play=sf1|sf2|sf3`. Abierto desde RecompLauncher, no busca versiones nuevas (las trae RecompLauncher) y guarda las herramientas de compilación dentro de su carpeta de datos.
 - **Más atajos de mando en el launcher**: X abre Partidas desde la biblioteca, Start juega desde Configurar, Select cancela al asignar un botón del mando, y la barra lateral muestra los botones. Elegir carpetas o archivos (discos, importar y exportar) sigue pidiendo mouse, porque abre las ventanas de Windows.
