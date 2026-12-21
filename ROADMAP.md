@@ -39,8 +39,8 @@ Elegida el 2026-12-18, con el juego ya en RecompLauncher (169 descargas el prime
 |---|---|---|---|
 | 1 | **Linux y Steam Deck** | Primero probar el zip de Windows con Proton desde RecompLauncher (que compile con `--prepare` y que juegue); si anda, declararlo y listo. Build nativo de Linux después: el runtime ya usa SDL3, pero el launcher y el instalador tienen partes solo de Windows (`CreateProcess`, `mklink /J`, toolchain de Windows). | Pendiente |
 | 2 | **Big Picture**: con `RECOMPLAUNCHER_MODE=bigpicture` el juego abre en pantalla completa y con los controles de mando. | Complementa la Steam Deck. | Pendiente |
-| 3 | **Todos los formatos de disco de PS1**: `.cue/.bin`, `.chd`, `.iso`, `.img`, `.ccd/.img`, `.pbp`, `.m3u` (SF2). | El runtime de psxrecomp ya lee CHD (`iso_reader.cpp`, libchdr); lo que falta es el launcher (`disc_probe` solo lee `.cue`), `require_cue` en los `game.toml` y los `formats` de `recomplauncher.json`. `.pbp` y `.ecm` hay que ver si el runtime los lee. | Pendiente |
-| 4 | **Sello «verified dump»**: `dumps` con tamaño y CRC32 de Redump de los 4 discos en `recomplauncher.json`. | Solo datos verificados en redump.org, nada inventado. | Pendiente |
+| 3 | **Más formatos de disco**: `.cue/.bin`, `.chd` y `.bin`/`.img` sin `.cue`. | SF1 instalado desde cero y abierto con un `.chd` y con un `.bin` suelto. Falta probar SF2 (cambio de disco) y SF3 en `.chd`. `.iso` queda fuera: pierde el audio y los videos. `.pbp`, `.ecm`, `.ccd` y `.m3u`, sin soporte. | Hecho |
+| 4 | **Sello «verified dump»**: `dumps` con tamaño y CRC32 de Redump de los 4 discos en `recomplauncher.json`. | Solo datos verificados en redump.org, nada inventado. | Hecho |
 | 5 | **Ajustes dentro de RecompLauncher** (`config` + `settings`): resolución, pantalla ancha, CRT y renderer desde la ficha del juego. | Cada juego tiene su `settings.toml`; cuidar que no choque con lo que escribe nuestro launcher. | Pendiente |
 | 8 | **Dejar de subir el `.sha256`** al release. | RecompLauncher lo tomaba como un build más; GitHub ya publica el SHA-256 de cada archivo. | Pendiente |
 

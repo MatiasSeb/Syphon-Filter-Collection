@@ -6,6 +6,14 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 
 ## Sin publicar
 
+### Añadido
+- **Discos en `.chd`, y `.bin`/`.img` sin `.cue`**: además de `.cue/.bin`, el launcher y RecompLauncher aceptan estos formatos. Un `.iso` no sirve, porque pierde el audio y los videos del disco.
+- **Discos verificados en RecompLauncher**: `recomplauncher.json` trae el tamaño y el CRC32 de Redump de los cuatro discos, para reconocer una copia exacta.
+
+### Added (English)
+- **`.chd` discs, and `.bin`/`.img` without a `.cue`**: the launcher and RecompLauncher now take these as well as `.cue/.bin`. An `.iso` won't work, because it leaves out the disc's audio and video.
+- **Verified discs in RecompLauncher**: `recomplauncher.json` has the Redump size and CRC32 of all four discs, so an exact copy can be recognized.
+
 ## v0.5.0 — 2026-12-18
 
 ### Cambiado

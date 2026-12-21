@@ -20,8 +20,8 @@ Basado en [PSXRecomp](https://github.com/mstan/psxrecomp) (fork
 **English:** Unofficial native Windows ports of Syphon Filter 1, 2 and 3 (PS1, USA), made by
 static recompilation, with true 1:1 mouse aiming, widescreen and up to 4× internal
 resolution. **No game data is included: you need your own discs.** Download the zip from
-[Releases](../../releases), run `SyphonFilterCollection.exe`, pick the folder with your `.cue`
-files, click INSTALAR (install) on each game and then JUGAR (play). The game is generated and
+[Releases](../../releases), run `SyphonFilterCollection.exe`, pick the folder with your discs
+(`.cue/.bin`, `.chd` or `.img`), click INSTALAR (install) on each game and then JUGAR (play). The game is generated and
 compiled on your PC from your own disc. Free and non-commercial.
 
 ![Biblioteca del launcher en una instalación nueva](docs/img/biblioteca.jpg)
@@ -44,7 +44,7 @@ momento. "Jugar" abre el juego; el launcher se oculta o se cierra, según lo eli
 
 ## Cómo jugar (release)
 
-Discos (USA, `.cue/.bin`): Syphon Filter v1.1 `SCUS-94240` · Syphon Filter 2 discos 1 y 2
+Discos (USA, en `.cue/.bin`, `.chd` o `.img`): Syphon Filter v1.1 `SCUS-94240` · Syphon Filter 2 discos 1 y 2
 `SCUS-94451` / `SCUS-94492` · Syphon Filter 3 `SCUS-94640`.
 
 Requisitos: Windows 10/11 de 64 bits, GPU con OpenGL, ~2 GB libres e internet la primera vez.
@@ -53,7 +53,7 @@ Requisitos: Windows 10/11 de 64 bits, GPU con OpenGL, ~2 GB libres e internet la
    descomprímelo en una ruta corta (por ejemplo `C:\Juegos\SyphonFilterCollection`).
 2. Abre `SyphonFilterCollection.exe`. Si Windows muestra SmartScreen: *Más información* →
    *Ejecutar de todas formas* (el exe no tiene firma digital).
-3. **Carpeta de mis discos...** → elige la carpeta con tus `.cue/.bin`. El launcher
+3. **Carpeta de mis discos...** → elige la carpeta con tus discos. El launcher
    reconoce cada disco por su serial (SF1 v1.1, SF2 discos 1 y 2, SF3).
 4. **INSTALAR** en cada juego. La primera vez baja las herramientas de compilación
    (~200 MB, una sola vez), genera el juego desde tu disco y lo compila en tu PC.
