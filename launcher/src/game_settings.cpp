@@ -327,7 +327,6 @@ GameSettings load_game_settings(const GameEntry& g) {
         std::vector<std::pair<std::string, std::string>> vals;
         read_mod_feature(build / "mods" / "state.toml", kPgxpPkg, v.pgxp, vals);
     }
-    v.frame_interpolation = tl::get_bool(st, "video", "frame_interpolation", false);
     s.audio.volume = tl::get_int(st, "audio", "volume", 100);
     s.audio.spu_hq = tl::get_bool(st, "audio", "spu_hq", false);
 
@@ -394,7 +393,6 @@ bool save_video(const GameEntry& g, const VideoSettings& v, std::string& error) 
         {"scanline_strength", f2(v.scanline_strength)},
         {"crt_curvature", f2(v.crt_curvature)},
         {"crt_mask", f2(v.crt_mask)},
-        {"frame_interpolation", b(v.frame_interpolation)},
     };
     if (!for_each_build_file(g, "settings.toml", error,
                              [&](const fs::path& f) { return tl::set_keys(f, "video", kv); }))

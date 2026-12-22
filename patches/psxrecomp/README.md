@@ -20,6 +20,7 @@ compilar cualquier juego).
 | `runtime/src/gpu_gl_renderer.c`, `runtime/include/gpu_gl_renderer.h`, `runtime/src/main.cpp`, `recompiler/src/config_loader.*` | Filtro CRT: `[video] crt_curvature` y `crt_mask` (0..1) en settings.toml → curvatura de pantalla y máscara de fósforo en el shader de presentación de OpenGL. 0 = apagado |
 
 | `runtime/src/mouse_camera.c`, `runtime/include/mouse_camera.h`, `runtime/src/main.cpp`, `recompiler/src/config_loader.*`, `runtime/tests/test_mouse_camera.c` | Aceleración opcional para trackpad: `[controller.mouse_camera] acceleration` (0..1, 0 = apagada). El movimiento de cada cuadro se multiplica por `1 + acceleration * min(velocidad / 32, 2)`: lo lento sigue 1:1 y lo rápido gira hasta `1 + 2 * acceleration` veces más |
+| `runtime/src/gpu_gl_renderer.c` | Pantalla ancha: los rectángulos de pantalla completa se recortan en Y al área de dibujo (con dos búferes apilados manchaban el otro y parpadeaban 16 líneas arriba y abajo) y ya no se mezclan dos veces en el centro |
 
 Son fixes genéricos: la idea es ofrecerlos upstream (docs/ARQUITECTURA.md, decisión 7) y borrar
 el parche cuando el fork los tenga.

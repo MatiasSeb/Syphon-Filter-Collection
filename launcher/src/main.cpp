@@ -1515,12 +1515,11 @@ int main(int argc, char** argv) {
                     x.fmv_filter = 0; x.geometry_correction = false; x.perspective_texturing = false;
                     x.crt_filter = 1; x.scanlines = true; x.scanline_strength = 0.5f;
                     x.crt_curvature = 0.4f; x.crt_mask = 0.3f;
-                    x.frame_interpolation = false;
                 };
                 auto mejorado = [](VideoSettings& x) {
                     x.renderer = 1; x.supersampling = 4; x.antialiasing = true; x.texture_bilinear = true;
                     x.fmv_filter = 1; x.geometry_correction = true; x.perspective_texturing = true;
-                    x.crt_filter = 0; x.scanlines = false; x.frame_interpolation = false;
+                    x.crt_filter = 0; x.scanlines = false;
                     x.crt_curvature = 0.0f; x.crt_mask = 0.0f;
                 };
                 auto same = [](const VideoSettings& a, const VideoSettings& b2) {
@@ -1528,8 +1527,7 @@ int main(int argc, char** argv) {
                            a.texture_bilinear == b2.texture_bilinear && a.fmv_filter == b2.fmv_filter &&
                            a.geometry_correction == b2.geometry_correction &&
                            a.perspective_texturing == b2.perspective_texturing &&
-                           a.crt_filter == b2.crt_filter && a.scanlines == b2.scanlines &&
-                           a.frame_interpolation == b2.frame_interpolation;
+                           a.crt_filter == b2.crt_filter && a.scanlines == b2.scanlines;
                 };
                 VideoSettings pf = v, pm = v;
                 fiel(pf);
@@ -1563,7 +1561,7 @@ int main(int argc, char** argv) {
                     v.supersampling = ss + 1;
                     ch = true;
                 }
-                ch |= set_check(T("Suavizado de bordes"), T("Antialiasing de la imagen final."), &v.antialiasing);
+                ch |= set_check(T("Antialiasing (suavizado de bordes)"), T("Suaviza los bordes dentados de la imagen final."), &v.antialiasing);
                 const char* const kTex[] = {T("Nítido (como en la consola)"), T("Suave (bilineal)")};
                 int tex = v.texture_bilinear ? 1 : 0;
                 if (set_combo(T("Filtro de texturas"), nullptr, &tex, kTex, 2)) {
@@ -1584,8 +1582,6 @@ int main(int argc, char** argv) {
                 const char* const kRen[] = {"Software", "OpenGL", "Vulkan"};
                 ch |= set_combo(T("Renderizador"), T("OpenGL es el probado con los tres juegos."),
                                 &v.renderer, kRen, 3);
-                ch |= set_check(T("Interpolación de cuadros"), T("No recomendado: más fluidez creando "
-                                "cuadros intermedios. Puede causar artefactos y lag."), &v.frame_interpolation);
                 if (set_check(T("Guardar texturas (packs HD)"), T("Para crear packs de texturas en alta "
                               "resolución: cada textura que dibuja el juego se guarda una vez como PNG. "
                               "Vale para los 3 juegos y baja un poco el rendimiento; déjalo apagado para jugar."),

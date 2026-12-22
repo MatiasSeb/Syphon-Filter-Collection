@@ -120,8 +120,8 @@ const struct { const char* es; const char* en; } kTable[] = {
     {"Resolución interna", "Internal resolution"},
     {"Cuántas veces la resolución original de la PS1 se dibuja el 3D. 4x es lo más nítido.",
      "How many times the PS1's original resolution the 3D is drawn at. 4x is the sharpest."},
-    {"Suavizado de bordes", "Edge smoothing"},
-    {"Antialiasing de la imagen final.", "Antialiasing of the final image."},
+    {"Antialiasing (suavizado de bordes)", "Anti-aliasing"},
+    {"Suaviza los bordes dentados de la imagen final.", "Smooths jagged edges in the final image."},
     {"Nítido (como en la consola)", "Sharp (like the console)"},
     {"Suave (bilineal)", "Smooth (bilinear)"},
     {"Filtro de texturas", "Texture filter"},
@@ -138,12 +138,9 @@ const struct { const char* es; const char* en; } kTable[] = {
     {"Avanzado", "Advanced"},
     {"Renderizador", "Renderer"},
     {"OpenGL es el probado con los tres juegos.", "OpenGL is the one tested with all three games."},
-    {"Interpolación de cuadros", "Frame interpolation"},
     {"Reportar en GitHub", "Report on GitHub"},
     {"El reporte ya va en el formulario (y quedó copiado por si acaso)",
      "The report is already in the form (and copied, just in case)"},
-    {"No recomendado: más fluidez creando cuadros intermedios. Puede causar artefactos y lag.",
-     "Not recommended: smoother motion by creating in-between frames. May cause artifacts and lag."},
 
     // Pantalla
     {"Ventana y filtros iguales en los tres (va junto con Gráficos). La pantalla ancha es aparte para cada juego.",

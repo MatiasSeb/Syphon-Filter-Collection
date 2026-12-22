@@ -10,9 +10,27 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 - **Discos en `.chd`, y `.bin`/`.img` sin `.cue`**: además de `.cue/.bin`, el launcher y RecompLauncher aceptan estos formatos. Un `.iso` no sirve, porque pierde el audio y los videos del disco.
 - **Discos verificados en RecompLauncher**: `recomplauncher.json` trae el tamaño y el CRC32 de Redump de los cuatro discos, para reconocer una copia exacta.
 
+### Cambiado
+- La opción «Suavizado de bordes» ahora se llama **Antialiasing (suavizado de bordes)**.
+
+### Quitado
+- **Interpolación de cuadros** (Gráficos): la casilla no hacía nada, y al hacerla funcionar tampoco se notaba. Syphon Filter 1 dibuja 20 imágenes por segundo.
+
+### Arreglado
+- **Pantalla ancha en Syphon Filter 1**: la partida seguía en 4:3 con barras negras aunque estuviera activada. Ahora llena la pantalla, como en SF2 y SF3.
+
 ### Added (English)
 - **`.chd` discs, and `.bin`/`.img` without a `.cue`**: the launcher and RecompLauncher now take these as well as `.cue/.bin`. An `.iso` won't work, because it leaves out the disc's audio and video.
 - **Verified discs in RecompLauncher**: `recomplauncher.json` has the Redump size and CRC32 of all four discs, so an exact copy can be recognized.
+
+### Changed (English)
+- "Edge smoothing" is now called **Anti-aliasing**.
+
+### Removed (English)
+- **Frame interpolation** (Graphics): the checkbox did nothing, and once working it made no visible difference. Syphon Filter 1 draws 20 images per second.
+
+### Fixed (English)
+- **Widescreen in Syphon Filter 1**: gameplay stayed in 4:3 with black bars even when it was on. It now fills the screen, as in SF2 and SF3.
 
 ## v0.5.0 — 2026-12-18
 

@@ -43,6 +43,8 @@ Elegida el 2026-12-18, con el juego ya en RecompLauncher (169 descargas el prime
 | 4 | **Sello «verified dump»**: `dumps` con tamaño y CRC32 de Redump de los 4 discos en `recomplauncher.json`. | Solo datos verificados en redump.org, nada inventado. | Hecho |
 | 5 | **Ajustes dentro de RecompLauncher** (`config` + `settings`): resolución, pantalla ancha, CRT y renderer desde la ficha del juego. | Cada juego tiene su `settings.toml`; cuidar que no choque con lo que escribe nuestro launcher. | Pendiente |
 | 8 | **Dejar de subir el `.sha256`** al release. | RecompLauncher lo tomaba como un build más; GitHub ya publica el SHA-256 de cada archivo. | Pendiente |
+| 9 | ~~Interpolación de cuadros con FPS a elección~~ (issue #9). | Probada el 2026-12-22: SF1 dibuja 20 imágenes nuevas por segundo y el runtime mezcla a 60, así que casi siempre junta dos iguales y no se nota. Se quitó del launcher. | Descartada |
+| 10 | **Pantalla ancha de SF1**: la partida quedaba en 4:3. | A su `game.toml` le faltaba la configuración que ya tenían SF2 y SF3, y el renderer manchaba 16 líneas arriba y abajo (arreglado en `patches/psxrecomp`). Probado solo en la primera misión; falta recorrer más niveles por si aparecen objetos tarde en los bordes. | Por probar |
 
 ## Después — versus online
 
