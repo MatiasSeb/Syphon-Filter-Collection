@@ -9,6 +9,8 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 ### Añadido
 - **Discos en `.chd`, y `.bin`/`.img` sin `.cue`**: además de `.cue/.bin`, el launcher y RecompLauncher aceptan estos formatos. Un `.iso` no sirve, porque pierde el audio y los videos del disco.
 - **Discos verificados en RecompLauncher**: `recomplauncher.json` trae el tamaño y el CRC32 de Redump de los cuatro discos, para reconocer una copia exacta.
+- **Ajustes desde RecompLauncher**: resolución, modo de ventana, antialiasing, filtro de pantalla y volumen de cada juego se cambian en su ficha. La pantalla ancha sigue en nuestro launcher.
+- RecompLauncher ya sabe que Jugar abre el juego directo, sin pasar por otra ventana.
 
 ### Cambiado
 - La opción «Suavizado de bordes» ahora se llama **Antialiasing (suavizado de bordes)**.
@@ -22,6 +24,8 @@ Each version has its own `## vX.Y.Z` section, used as the Release notes when the
 ### Added (English)
 - **`.chd` discs, and `.bin`/`.img` without a `.cue`**: the launcher and RecompLauncher now take these as well as `.cue/.bin`. An `.iso` won't work, because it leaves out the disc's audio and video.
 - **Verified discs in RecompLauncher**: `recomplauncher.json` has the Redump size and CRC32 of all four discs, so an exact copy can be recognized.
+- **Settings in RecompLauncher**: change each game's resolution, window mode, anti-aliasing, screen filter and volume from its page. Widescreen is still set in our launcher.
+- RecompLauncher now knows that Play opens the game directly, with no other window first.
 
 ### Changed (English)
 - "Edge smoothing" is now called **Anti-aliasing**.

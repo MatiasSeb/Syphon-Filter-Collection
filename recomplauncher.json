@@ -119,6 +119,463 @@
       ]
     }
   ],
+  "config": [
+    {
+      "id": "sf1",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{install}/games/sf1/build-release/settings.toml"
+        }
+      ]
+    },
+    {
+      "id": "sf2",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{install}/games/sf2/build-release/settings.toml"
+        }
+      ]
+    },
+    {
+      "id": "sf3",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{install}/games/sf3/build-release/settings.toml"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "sf1-resolution",
+      "label": "Internal Resolution",
+      "help": "How many times the PS1's own resolution the game draws at.",
+      "in": "sf1",
+      "group": "Syphon Filter",
+      "choices": [
+        {
+          "label": "1x",
+          "set": {
+            "video/supersampling": "1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "video/supersampling": "2"
+          }
+        },
+        {
+          "label": "3x",
+          "set": {
+            "video/supersampling": "3"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "video/supersampling": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "video/supersampling": "4"
+      }
+    },
+    {
+      "id": "sf1-window",
+      "label": "Window Mode",
+      "help": "Alt+Enter also switches it during the game.",
+      "in": "sf1",
+      "group": "Syphon Filter",
+      "choices": [
+        {
+          "label": "Window",
+          "set": {
+            "video/fullscreen": "0"
+          }
+        },
+        {
+          "label": "Fullscreen",
+          "set": {
+            "video/fullscreen": "1"
+          }
+        },
+        {
+          "label": "Exclusive Fullscreen",
+          "set": {
+            "video/fullscreen": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "video/fullscreen": "0"
+      }
+    },
+    {
+      "id": "sf1-antialiasing",
+      "label": "Anti-aliasing",
+      "help": "Smooths jagged edges in the final image.",
+      "in": "sf1",
+      "group": "Syphon Filter",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "video/antialiasing": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "video/antialiasing": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "video/antialiasing": "true"
+      }
+    },
+    {
+      "id": "sf1-screen-filter",
+      "label": "Screen Filter",
+      "help": "Imitates a TV of the time.",
+      "in": "sf1",
+      "group": "Syphon Filter",
+      "choices": [
+        {
+          "label": "None",
+          "set": {
+            "video/crt_filter": "\"raw\""
+          }
+        },
+        {
+          "label": "CRT",
+          "set": {
+            "video/crt_filter": "\"crt\""
+          }
+        },
+        {
+          "label": "Composite",
+          "set": {
+            "video/crt_filter": "\"composite\""
+          }
+        },
+        {
+          "label": "Trinitron",
+          "set": {
+            "video/crt_filter": "\"trinitron\""
+          }
+        }
+      ],
+      "defaults": {
+        "video/crt_filter": "\"raw\""
+      }
+    },
+    {
+      "id": "sf1-volume",
+      "label": "Volume",
+      "in": "sf1",
+      "group": "Syphon Filter",
+      "slider": {
+        "key": "audio/volume",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "audio/volume": "100"
+      }
+    },
+    {
+      "id": "sf2-resolution",
+      "label": "Internal Resolution",
+      "help": "How many times the PS1's own resolution the game draws at.",
+      "in": "sf2",
+      "group": "Syphon Filter 2",
+      "choices": [
+        {
+          "label": "1x",
+          "set": {
+            "video/supersampling": "1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "video/supersampling": "2"
+          }
+        },
+        {
+          "label": "3x",
+          "set": {
+            "video/supersampling": "3"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "video/supersampling": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "video/supersampling": "4"
+      }
+    },
+    {
+      "id": "sf2-window",
+      "label": "Window Mode",
+      "help": "Alt+Enter also switches it during the game.",
+      "in": "sf2",
+      "group": "Syphon Filter 2",
+      "choices": [
+        {
+          "label": "Window",
+          "set": {
+            "video/fullscreen": "0"
+          }
+        },
+        {
+          "label": "Fullscreen",
+          "set": {
+            "video/fullscreen": "1"
+          }
+        },
+        {
+          "label": "Exclusive Fullscreen",
+          "set": {
+            "video/fullscreen": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "video/fullscreen": "0"
+      }
+    },
+    {
+      "id": "sf2-antialiasing",
+      "label": "Anti-aliasing",
+      "help": "Smooths jagged edges in the final image.",
+      "in": "sf2",
+      "group": "Syphon Filter 2",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "video/antialiasing": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "video/antialiasing": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "video/antialiasing": "true"
+      }
+    },
+    {
+      "id": "sf2-screen-filter",
+      "label": "Screen Filter",
+      "help": "Imitates a TV of the time.",
+      "in": "sf2",
+      "group": "Syphon Filter 2",
+      "choices": [
+        {
+          "label": "None",
+          "set": {
+            "video/crt_filter": "\"raw\""
+          }
+        },
+        {
+          "label": "CRT",
+          "set": {
+            "video/crt_filter": "\"crt\""
+          }
+        },
+        {
+          "label": "Composite",
+          "set": {
+            "video/crt_filter": "\"composite\""
+          }
+        },
+        {
+          "label": "Trinitron",
+          "set": {
+            "video/crt_filter": "\"trinitron\""
+          }
+        }
+      ],
+      "defaults": {
+        "video/crt_filter": "\"raw\""
+      }
+    },
+    {
+      "id": "sf2-volume",
+      "label": "Volume",
+      "in": "sf2",
+      "group": "Syphon Filter 2",
+      "slider": {
+        "key": "audio/volume",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "audio/volume": "100"
+      }
+    },
+    {
+      "id": "sf3-resolution",
+      "label": "Internal Resolution",
+      "help": "How many times the PS1's own resolution the game draws at.",
+      "in": "sf3",
+      "group": "Syphon Filter 3",
+      "choices": [
+        {
+          "label": "1x",
+          "set": {
+            "video/supersampling": "1"
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "video/supersampling": "2"
+          }
+        },
+        {
+          "label": "3x",
+          "set": {
+            "video/supersampling": "3"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "video/supersampling": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "video/supersampling": "4"
+      }
+    },
+    {
+      "id": "sf3-window",
+      "label": "Window Mode",
+      "help": "Alt+Enter also switches it during the game.",
+      "in": "sf3",
+      "group": "Syphon Filter 3",
+      "choices": [
+        {
+          "label": "Window",
+          "set": {
+            "video/fullscreen": "0"
+          }
+        },
+        {
+          "label": "Fullscreen",
+          "set": {
+            "video/fullscreen": "1"
+          }
+        },
+        {
+          "label": "Exclusive Fullscreen",
+          "set": {
+            "video/fullscreen": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "video/fullscreen": "0"
+      }
+    },
+    {
+      "id": "sf3-antialiasing",
+      "label": "Anti-aliasing",
+      "help": "Smooths jagged edges in the final image.",
+      "in": "sf3",
+      "group": "Syphon Filter 3",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "video/antialiasing": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "video/antialiasing": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "video/antialiasing": "true"
+      }
+    },
+    {
+      "id": "sf3-screen-filter",
+      "label": "Screen Filter",
+      "help": "Imitates a TV of the time.",
+      "in": "sf3",
+      "group": "Syphon Filter 3",
+      "choices": [
+        {
+          "label": "None",
+          "set": {
+            "video/crt_filter": "\"raw\""
+          }
+        },
+        {
+          "label": "CRT",
+          "set": {
+            "video/crt_filter": "\"crt\""
+          }
+        },
+        {
+          "label": "Composite",
+          "set": {
+            "video/crt_filter": "\"composite\""
+          }
+        },
+        {
+          "label": "Trinitron",
+          "set": {
+            "video/crt_filter": "\"trinitron\""
+          }
+        }
+      ],
+      "defaults": {
+        "video/crt_filter": "\"raw\""
+      }
+    },
+    {
+      "id": "sf3-volume",
+      "label": "Volume",
+      "in": "sf3",
+      "group": "Syphon Filter 3",
+      "slider": {
+        "key": "audio/volume",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "audio/volume": "100"
+      }
+    }
+  ],
   "saves": [
     "{install}/games/sf1/saves",
     "{install}/games/sf2/saves",
@@ -132,6 +589,7 @@
         "--play=sf1",
         "--disc1={input:sf1}"
       ],
+      "opens": "game",
       "inputs": [
         "sf1"
       ],
@@ -147,6 +605,7 @@
         "--disc1={input:sf2-disc1}",
         "--disc2={input:sf2-disc2}"
       ],
+      "opens": "game",
       "inputs": [
         "sf2-disc1",
         "sf2-disc2"
@@ -162,6 +621,7 @@
         "--play=sf3",
         "--disc1={input:sf3}"
       ],
+      "opens": "game",
       "inputs": [
         "sf3"
       ],
