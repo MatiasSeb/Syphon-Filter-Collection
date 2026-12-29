@@ -1,0 +1,23 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Syphon Filter",
+  "wikidata": "Q939837",
+  "project": "Syphon Filter Collection",
+  "system": "PS1",
+  "type": "recomp",
+  "toolchain": "PSXRecomp",
+  "status": "released",
+  "targets": ["Windows"],
+  "original": [
+    {"region": "USA", "revision": "1.1", "serial": "SCUS-94240", "crc32": "3e270096", "size": 733506480},
+    {"region": "USA", "serial": "SCUS-94451", "crc32": "92a84c22", "size": 732723264},
+    {"region": "USA", "serial": "SCUS-94492", "crc32": "aecba0bc", "size": 737784768},
+    {"region": "USA", "serial": "SCUS-94640", "crc32": "3656471f", "size": 691530336}
+  ],
+  "launchers": [{"path": "recomplauncher.json"}],
+  "links": [
+    {"label": "PSXRecomp", "url": "https://github.com/mstan/psxrecomp"},
+    {"label": "recomp-ui", "url": "https://github.com/RetroPortingToolKit/recomp-ui"}
+  ],
+  "notes": "Syphon Filter 1, 2 and 3 (USA) in one collection, with 1:1 raw mouse aim."
+}
