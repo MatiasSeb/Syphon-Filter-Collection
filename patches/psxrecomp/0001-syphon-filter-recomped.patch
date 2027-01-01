@@ -463,7 +463,7 @@ index 0e963b232..96362ee9b 100644
                          vram_write_w, vram_write_h);
      gp0_state = GP0_IDLE;
 diff --git a/runtime/src/gpu_gl_renderer.c b/runtime/src/gpu_gl_renderer.c
-index 4044d0010..38e784c46 100644
+index 4044d0010..55990b1d7 100644
 --- a/runtime/src/gpu_gl_renderer.c
 +++ b/runtime/src/gpu_gl_renderer.c
 @@ -88,6 +88,7 @@
@@ -651,7 +651,43 @@ index 4044d0010..38e784c46 100644
              s_tb_twin[0] = twx; s_tb_twin[1] = twy; s_tb_twin[2] = tox; s_tb_twin[3] = toy;
          }
          float *vp = &s_tb[s_tb_n * TEXV];
-@@ -2761,8 +2856,14 @@ static void present_set_gamma(GLint uniform, int apply) {
+@@ -2177,7 +2272,18 @@ static void wide_flat_rect_direct(int wx, int y, int ww, int h, uint16_t c, int
+     p_glBindFramebuffer(PSXGL_FRAMEBUFFER, g_wide_cur);
+     glViewport(0, 0, g_wide_w * s_scale, VRAM_H * s_scale);
+     glEnable(GL_SCISSOR_TEST);
+-    glScissor(0, 0, g_wide_w * s_scale, VRAM_H * s_scale);  /* full surface (rt_wide) */
++    /* X is the full surface; Y stays clamped to the draw area, as in
++     * wide_target_begin(). With vertically stacked display buffers in one wide
++     * surface, an overlay partly outside its own buffer (Syphon Filter's
++     * letterbox bars, parked off-screen) otherwise tints the other buffer's
++     * rows: 16-line top/bottom flicker. */
++    {
++        int sy = s_area_y1, sh = s_area_y2 - s_area_y1 + 1;
++        if (sy < 0) { sh += sy; sy = 0; }
++        if (sy + sh > VRAM_H) sh = VRAM_H - sy;
++        if (sh < 0) sh = 0;
++        glScissor(0, sy * s_scale, g_wide_w * s_scale, sh * s_scale);
++    }
+     if (semi >= 0) apply_psx_blend(semi); else glDisable(GL_BLEND);
+     mask_stencil(s_mask_set);
+     p_glUseProgram(s_geo_prog);
+@@ -2212,10 +2318,14 @@ static void gpu_flat_rect(int x,int y,int w,int h,uint16_t c,int semi) {
+         int lx = x - g_wide_cur_base, rx = x + w - g_wide_cur_base;
+         overlay = (native_w > 0 && lx <= 0 && rx >= native_w);
+     }
+-    if (overlay) s_wide_suppress = 1;
++    /* gpu_triangle() only queues: s_wide_suppress is read when the flat batch is
++     * flushed. Flush before (earlier prims keep their mirror) and after (this
++     * rect must not also be mirrored, which would blend the centre twice). */
++    if (overlay) { flush_flat_batch(); s_wide_suppress = 1; }
+     gpu_triangle(x,   y,   c, x+w, y,   c, x,   y+h, c, semi);
+     gpu_triangle(x+w, y,   c, x,   y+h, c, x+w, y+h, c, semi);
+     if (overlay) {
++        flush_flat_batch();
+         s_wide_suppress = 0;
+         /* The two canonical triangles drew into the hr FBO already (each
+          * gpu_triangle ran its own hr_begin/hr_end). Re-open the bracket just
+@@ -2761,8 +2871,14 @@ static void present_set_gamma(GLint uniform, int apply) {
   * hold-last drawable) to force the effect off ΞΒ²Ξ²β€Β¬Ξ²β‚¬Β program uniforms persist, so
   * every content draw must state its own choice. */
  static void present_set_scanline(GLint uOn, GLint uStr, GLint uLines,
@@ -667,7 +703,7 @@ index 4044d0010..38e784c46 100644
      if (uOn < 0) return;
      int on = (s_scanline_on && pitch_lines > 0 && disp_lines > 0 && out_h > 0)
                   ? 1 : 0;
-@@ -2775,10 +2876,12 @@ static void present_set_scanline(GLint uOn, GLint uStr, GLint uLines,
+@@ -2775,10 +2891,12 @@ static void present_set_scanline(GLint uOn, GLint uStr, GLint uLines,
  #define PRESENT_SCANLINE(pitch, disp, oh)                                   \
      present_set_scanline(s_present_uScanline, s_present_uScanStrength,      \
                           s_present_uScanLines, s_present_uScanScale,        \
@@ -680,7 +716,7 @@ index 4044d0010..38e784c46 100644
                           (pitch), (disp), (oh))
  
  /* Display aspect for the present letterbox. Default 4:3 (native). When a wide
-@@ -2802,6 +2905,11 @@ void gl_renderer_set_scanlines(int on, float strength) {
+@@ -2802,6 +2920,11 @@ void gl_renderer_set_scanlines(int on, float strength) {
      s_scanline_strength = strength;
  }
  
@@ -692,7 +728,7 @@ index 4044d0010..38e784c46 100644
  int gl_renderer_get_scanlines(float *strength) {
      if (strength) *strength = s_scanline_strength;
      return s_scanline_on;
-@@ -2923,6 +3031,9 @@ static int init_gpu_raster(void) {
+@@ -2923,6 +3046,9 @@ static int init_gpu_raster(void) {
      s_uTwin     = p_glGetUniformLocation(s_tex_prog, "u_twin");
      s_uMaskset  = p_glGetUniformLocation(s_tex_prog, "u_maskset");
      s_uFilter   = p_glGetUniformLocation(s_tex_prog, "u_filter");
@@ -702,7 +738,7 @@ index 4044d0010..38e784c46 100644
      s_uLimits   = p_glGetUniformLocation(s_tex_prog, "u_limits");
      s_geo_uField = p_glGetUniformLocation(s_geo_prog, "u_skip_field");
      s_tex_uField = p_glGetUniformLocation(s_tex_prog, "u_skip_field");
-@@ -3148,6 +3259,10 @@ int gl_renderer_init_context(SDL_Window *win) {
+@@ -3148,6 +3274,10 @@ int gl_renderer_init_context(SDL_Window *win) {
                  p_glGetUniformLocation(s_interp_prog, "u_scanline_lines");
              s_interp_uScanScale =
                  p_glGetUniformLocation(s_interp_prog, "u_scanline_scale");

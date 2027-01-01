@@ -54,6 +54,14 @@ aspect_ratio = "4:3"
 # plugin plugins/sf1_widescreen.c). Este bloque solo define el trato del HUD. Sin sprite_tag_funcs:
 # los personajes de SF1 son modelos 3D, no billboards, asi que no hace falta (requeriria regen).
 [widescreen]
+# Como SF2/SF3 (mismo motor). Sin gte_game_mode el runtime toma la partida por un menú 2D:
+# la deja en 4:3 con barras negras (medido en Georgia Street, 2026-12-22).
+native_wide = true
+gte_game_mode = true
+nw_phase_backdrop = false
+nw_full_mirror = true
+nw_guest_projection = true
+nw_world_min_polygons = 64
 hud_sprt_squash = true   # HUD/menus (SPRT sin tag) mantienen su proporcion
 auto_ui_squash  = true   # agrupa glifos/iconos de UI con un ancla comun
 

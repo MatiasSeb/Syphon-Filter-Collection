@@ -367,7 +367,7 @@ bool take_discs(const Collection& c, GameEntry& g, const std::vector<std::string
         if (d.ok()) continue;
         std::string why = d.probe.readable ? "This disc is " + d.probe.serial + ", not " + d.expected_serial + "."
                                            : (d.probe.error.empty() ? "Could not read this disc." : d.probe.error);
-        say("wrong-input " + input_ids[i] + " " + why + " Pick the .cue of " + g.title + " (USA).");
+        say("wrong-input " + input_ids[i] + " " + why + " Pick your disc of " + g.title + " (USA).");
         return false;
     }
     return true;
@@ -1382,8 +1382,8 @@ int main(int argc, char** argv) {
                     nullptr, window, def.empty() ? nullptr : def.c_str(), false);
             }
             if (any_missing) ImGui::PopStyleColor();
-            ImGui::SetItemTooltip(T("Elige la carpeta donde tienes tus .cue/.bin: el launcher reconoce "
-                                  "cada disco por su serial."));
+            ImGui::SetItemTooltip(T("Elige la carpeta donde tienes tus discos (.cue/.bin, .chd o .img): el launcher "
+                                  "reconoce cada disco por su serial."));
             ImGui::SameLine(0, 18 * ui);
             if (ImGui::Checkbox(T("Cerrar el launcher al abrir un juego"), &collection.close_on_play))
                 save_state(state_file, collection);
@@ -1515,12 +1515,11 @@ int main(int argc, char** argv) {
                     x.fmv_filter = 0; x.geometry_correction = false; x.perspective_texturing = false;
                     x.crt_filter = 1; x.scanlines = true; x.scanline_strength = 0.5f;
                     x.crt_curvature = 0.4f; x.crt_mask = 0.3f;
-                    x.frame_interpolation = false;
                 };
                 auto mejorado = [](VideoSettings& x) {
                     x.renderer = 1; x.supersampling = 4; x.antialiasing = true; x.texture_bilinear = true;
                     x.fmv_filter = 1; x.geometry_correction = true; x.perspective_texturing = true;
-                    x.crt_filter = 0; x.scanlines = false; x.frame_interpolation = false;
+                    x.crt_filter = 0; x.scanlines = false;
                     x.crt_curvature = 0.0f; x.crt_mask = 0.0f;
                 };
                 auto same = [](const VideoSettings& a, const VideoSettings& b2) {
@@ -1528,8 +1527,7 @@ int main(int argc, char** argv) {
                            a.texture_bilinear == b2.texture_bilinear && a.fmv_filter == b2.fmv_filter &&
                            a.geometry_correction == b2.geometry_correction &&
                            a.perspective_texturing == b2.perspective_texturing &&
-                           a.crt_filter == b2.crt_filter && a.scanlines == b2.scanlines &&
-                           a.frame_interpolation == b2.frame_interpolation;
+                           a.crt_filter == b2.crt_filter && a.scanlines == b2.scanlines;
                 };
                 VideoSettings pf = v, pm = v;
                 fiel(pf);
@@ -1563,7 +1561,7 @@ int main(int argc, char** argv) {
                     v.supersampling = ss + 1;
                     ch = true;
                 }
-                ch |= set_check(T("Suavizado de bordes"), T("Antialiasing de la imagen final."), &v.antialiasing);
+                ch |= set_check(T("Antialiasing (suavizado de bordes)"), T("Suaviza los bordes dentados de la imagen final."), &v.antialiasing);
                 const char* const kTex[] = {T("Nítido (como en la consola)"), T("Suave (bilineal)")};
                 int tex = v.texture_bilinear ? 1 : 0;
                 if (set_combo(T("Filtro de texturas"), nullptr, &tex, kTex, 2)) {
@@ -1584,8 +1582,6 @@ int main(int argc, char** argv) {
                 const char* const kRen[] = {"Software", "OpenGL", "Vulkan"};
                 ch |= set_combo(T("Renderizador"), T("OpenGL es el probado con los tres juegos."),
                                 &v.renderer, kRen, 3);
-                ch |= set_check(T("Interpolación de cuadros"), T("No recomendado: más fluidez creando "
-                                "cuadros intermedios. Puede causar artefactos y lag."), &v.frame_interpolation);
                 if (set_check(T("Guardar texturas (packs HD)"), T("Para crear packs de texturas en alta "
                               "resolución: cada textura que dibuja el juego se guarda una vez como PNG. "
                               "Vale para los 3 juegos y baja un poco el rendimiento; déjalo apagado para jugar."),

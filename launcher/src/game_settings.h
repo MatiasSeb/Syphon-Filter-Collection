@@ -26,7 +26,6 @@ struct VideoSettings {
     float crt_curvature = 0.0f;   // 0..1, curvatura de pantalla de tubo
     bool pgxp = false;            // mod psx.enhancement.pgxp + exe _pgxp si existe
     float crt_mask = 0.0f;        // 0..1, máscara de fósforo (franjas RGB)
-    bool frame_interpolation = false;
 };
 
 struct AudioSettings {

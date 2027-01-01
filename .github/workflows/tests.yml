@@ -15,6 +15,11 @@ on:
 permissions:
   contents: read
 
+# Otro push al mismo PR cancela la corrida anterior; un tag o main nunca se cancela.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   linux:
     runs-on: ubuntu-24.04

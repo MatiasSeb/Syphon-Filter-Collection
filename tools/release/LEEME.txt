@@ -5,7 +5,8 @@ Syphon Filter 1, 2 y 3 (PlayStation, USA) recompilados a nativo para Windows,
 con mouse 1:1 y pantalla ancha. Proyecto de fans, no oficial.
 
 Este paquete NO trae nada de los juegos: ni discos, ni BIOS, ni código sacado de
-ellos. Necesitas tus propios discos en formato .cue/.bin:
+ellos. Necesitas tus propios discos en formato .cue/.bin, .chd o .img
+(un .iso no sirve: pierde el audio y los videos del disco):
   - Syphon Filter (USA) v1.1 ........ SCUS-94240
   - Syphon Filter 2 (USA) disco 1 ... SCUS-94451
   - Syphon Filter 2 (USA) disco 2 ... SCUS-94492
@@ -25,7 +26,7 @@ CÓMO JUGAR
      Si Windows muestra "Windows protegió tu PC" (SmartScreen), es porque el
      programa no tiene firma digital: aprieta "Más información" y "Ejecutar de
      todas formas".
-  3. Aprieta "Carpeta de mis discos..." y elige la carpeta donde están tus .cue.
+  3. Aprieta "Carpeta de mis discos..." y elige la carpeta donde los tienes.
      El launcher reconoce cada disco por su serial.
   4. En cada juego aprieta INSTALAR. La primera vez se bajan las herramientas de
      compilación y el juego se genera desde tu disco y se compila en tu PC.

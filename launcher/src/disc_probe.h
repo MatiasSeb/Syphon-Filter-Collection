@@ -11,4 +11,5 @@ struct DiscProbe {
     std::string error;         // motivo legible si algo falló
 };
 
-DiscProbe probe_disc(const std::string& cue_path_utf8);
+// Acepta .cue (con su .bin), .bin/.img crudos, .iso y .chd (con libchdr.dll de psxrecomp).
+DiscProbe probe_disc(const std::string& path_utf8);

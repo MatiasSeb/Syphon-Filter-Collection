@@ -44,6 +44,12 @@ if(SFC_BUILD_TESTS)
     target_compile_features(test_players PRIVATE cxx_std_20)   # como el launcher (u8string)
     add_test(NAME players COMMAND test_players)
 
+    # Serial del disco en cada formato (.cue/.bin, .bin/.img sueltos, .iso), con imágenes sintéticas.
+    add_executable(test_disc_probe tests/test_disc_probe.cpp launcher/src/disc_probe.cpp launcher/src/i18n.cpp)
+    target_include_directories(test_disc_probe PRIVATE launcher/src)
+    target_compile_features(test_disc_probe PRIVATE cxx_std_20)
+    add_test(NAME disc_probe COMMAND test_disc_probe)
+
     # Controles: teclas y botones del mando repetidos (se marcan en amarillo).
     add_executable(test_bindings tests/test_bindings.cpp launcher/src/bindings.cpp)
     target_include_directories(test_bindings PRIVATE launcher/src)
@@ -61,6 +67,18 @@ if(SFC_BUILD_TESTS)
     target_include_directories(test_mouse_settings PRIVATE launcher/src)
     target_compile_features(test_mouse_settings PRIVATE cxx_std_20)
     add_test(NAME mouse_settings COMMAND test_mouse_settings)
+
+    # Instalación nueva: la configuración recomendada no pisa lo elegido en RecompLauncher.
+    if(WIN32)
+        add_executable(test_prepare_play tests/test_prepare_play.cpp launcher/src/installer.cpp
+                       launcher/src/install_report.cpp launcher/src/game_settings.cpp
+                       launcher/src/memcard_io.cpp launcher/src/toml_lite.cpp launcher/src/i18n.cpp
+                       launcher/src/collection.cpp launcher/src/disc_probe.cpp)
+        target_include_directories(test_prepare_play PRIVATE launcher/src)
+        target_compile_features(test_prepare_play PRIVATE cxx_std_20)
+        target_link_libraries(test_prepare_play PRIVATE bcrypt)
+        add_test(NAME prepare_play COMMAND test_prepare_play)
+    endif()
 
     # Aviso de versión nueva: comparar versiones y leer la respuesta de GitHub (sin red).
     add_executable(test_update_check tests/test_update_check.cpp launcher/src/update_check.cpp)

@@ -667,15 +667,18 @@ bool prepare_play(const GameEntry& g) {
     ensure_host_keymap(g.build_dir);   // atajos del runtime sin choques con los controles
     // Instalación nueva: el settings.toml no trae [video] y el runtime partiría con sus
     // valores mínimos (se ve pixeleado). Se aplica la configuración recomendada una sola
-    // vez; si el jugador ya eligió algo, no se toca.
-    if (tl::get_str(tl::read_toml(st), "video", "renderer", "").empty())
-        tl::set_keys(st, "video", {{"renderer", tl::quote("opengl")},
-                                   {"supersampling", "4"},
-                                   {"antialiasing", "true"},
-                                   {"texture_filtering", tl::quote("bilinear")},
-                                   {"fmv_filter", tl::quote("bilinear")},
-                                   {"geometry_correction", "true"},
-                                   {"perspective_texturing", "true"}});
+    // vez, y solo en las claves que faltan: RecompLauncher puede haber escrito antes lo que
+    // el jugador eligió en su ficha.
+    const tl::Toml cur = tl::read_toml(st);
+    if (tl::get_str(cur, "video", "renderer", "").empty()) {
+        std::vector<std::pair<std::string, std::string>> kv = {
+            {"renderer", tl::quote("opengl")},          {"supersampling", "4"},
+            {"antialiasing", "true"},                   {"texture_filtering", tl::quote("bilinear")},
+            {"fmv_filter", tl::quote("bilinear")},      {"geometry_correction", "true"},
+            {"perspective_texturing", "true"}};
+        std::erase_if(kv, [&](const auto& p) { return !tl::get(cur, "video", p.first).empty(); });
+        tl::set_keys(st, "video", kv);
+    }
     bool ok = tl::set_keys(st, "disc", {{"path", tl::quote(disc)}});
     ok &= tl::set_keys(st, "memcard", {{"dir", tl::quote(fwd(g.saves_dir))},
                                        {"card1", tl::quote(fwd(g.saves_dir / "card1.mcd"))},
