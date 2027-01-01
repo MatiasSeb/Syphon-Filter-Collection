@@ -1,9 +1,9 @@
 # Roadmap — Syphon Filter Collection
 
-Revisado el 2026-12-18. La arquitectura está en `docs/ARQUITECTURA.md` y lo que ya funciona en
+Revisado el 2027-01-01. La arquitectura está en `docs/ARQUITECTURA.md` y lo que ya funciona en
 el README. Formato **Ahora / Después / Más adelante**. Lo hecho queda al final como registro.
 
-Estado: **v0.5.0** (2026-12-18, nuevo nombre: Syphon Filter Collection); v0.4.1 (2026-12-18, respaldo de partidas en RecompLauncher); v0.4.0 (2026-12-18) en
+Estado: **v0.6.0** lista para publicar (2027-01-01: más formatos de disco, pantalla ancha de SF1 y ajustes en RecompLauncher). Antes, la v0.5.0 (2026-12-18, nuevo nombre: Syphon Filter Collection); v0.4.1 (2026-12-18, respaldo de partidas en RecompLauncher); v0.4.0 (2026-12-18) en
 [MatiasSeb/Syphon-Filter-Collection](https://github.com/MatiasSeb/Syphon-Filter-Collection/releases):
 instalable desde RecompLauncher y launcher con más atajos de mando. Antes, en la v0.3.2:
 arregla la instalación, que fallaba al compilar porque al zip le faltaba una fuente. Antes, en la v0.3.1:
@@ -11,8 +11,8 @@ botones de mando repetidos marcados, aceleración opcional para trackpad, y erro
 que dicen por qué fallaron (con el reporte ya lleno para GitHub). Antes, en la v0.3.0: packs de texturas HD, PGXP (experimental), filtro CRT con curvatura y máscara de fósforo, y
 sin la carga rápida que daba tirones. Antes, en la v0.2.1: versus local, mando en el jugador 1,
 exportar partidas, guardar texturas y botón de reportes. Releases automáticos (GitHub Actions)
-con notas desde `CHANGELOG.md`. Lo que sigue: la v0.6.0 (Steam Deck, más formatos de disco y
-RecompLauncher completo) y después el versus online. Las estadísticas se descartaron el 2026-12-18.
+con notas desde `CHANGELOG.md`. Lo que sigue: Steam Deck y Big Picture,
+y después el versus online. Las estadísticas se descartaron el 2026-12-18.
 
 ## Publicada — v0.3.0 (versus local, contenido y gráficos)
 
@@ -31,20 +31,27 @@ de que funcione.
 | 7 | **Filtro CRT mejorado** (curva de pantalla, máscara de fósforo), como Killer Instinct. | Hoy hay `crt_filter` raw/crt/composite/trinitron y scanlines. Hecho el 2026-12-11 en `patches/psxrecomp`: `crt_curvature` y `crt_mask` en el shader de presentación de OpenGL, con barras en Gráficos; probado en SF1. Solo OpenGL; con interpolación de cuadros no hay curvatura. | **Hecho** (v0.3.0) |
 | 8 | ~~60 FPS reales~~ | Descartada el 2026-12-11 a pedido del autor. | Descartada |
 
-## Ahora — v0.6.0 (más jugadores: Steam Deck, formatos de disco, RecompLauncher)
+## Ahora — v0.6.0 (más jugadores: formatos de disco, RecompLauncher)
 
 Elegida el 2026-12-18, con el juego ya en RecompLauncher (169 descargas el primer día).
 
 | # | Qué | Notas | Estado |
 |---|---|---|---|
-| 1 | **Linux y Steam Deck** | Primero probar el zip de Windows con Proton desde RecompLauncher (que compile con `--prepare` y que juegue); si anda, declararlo y listo. Build nativo de Linux después: el runtime ya usa SDL3, pero el launcher y el instalador tienen partes solo de Windows (`CreateProcess`, `mklink /J`, toolchain de Windows). | Pendiente |
-| 2 | **Big Picture**: con `RECOMPLAUNCHER_MODE=bigpicture` el juego abre en pantalla completa y con los controles de mando. | Complementa la Steam Deck. | Pendiente |
-| 3 | **Más formatos de disco**: `.cue/.bin`, `.chd` y `.bin`/`.img` sin `.cue`. | SF1 instalado desde cero y abierto con un `.chd` y con un `.bin` suelto. Falta probar SF2 (cambio de disco) y SF3 en `.chd`. `.iso` queda fuera: pierde el audio y los videos. `.pbp`, `.ecm`, `.ccd` y `.m3u`, sin soporte. | Hecho |
+| 3 | **Más formatos de disco**: `.cue/.bin`, `.chd` y `.bin`/`.img` sin `.cue`. | SF1 instalado desde cero y abierto con un `.chd` y con un `.bin` suelto. SF2 y SF3 instalados desde `.chd` el 2027-01-01, con el cambio automático de disco de SF2. `.iso` queda fuera: pierde el audio y los videos. `.pbp`, `.ecm`, `.ccd` y `.m3u`, sin soporte. | Hecho |
 | 4 | **Sello «verified dump»**: `dumps` con tamaño y CRC32 de Redump de los 4 discos en `recomplauncher.json`. | Solo datos verificados en redump.org, nada inventado. | Hecho |
 | 5 | **Ajustes dentro de RecompLauncher** (`config` + `settings`) y `"opens": "game"`, para llegar a 4/4 (Full Support). | Resolución, modo de ventana, antialiasing, filtro de pantalla y volumen, por juego. La pantalla ancha queda en nuestro launcher: vive en `mods/state.toml`, que su formato no dice cómo editar. Probado con `--play` en los tres; falta verlo en RecompLauncher con el release publicado. | Hecho |
 | 8 | **Dejar de subir el `.sha256`** al release. | RecompLauncher lo tomaba como un build más; GitHub ya publica el SHA-256 de cada archivo. | Hecho |
 | 9 | ~~Interpolación de cuadros con FPS a elección~~ (issue #9). | Probada el 2026-12-22: SF1 dibuja 20 imágenes nuevas por segundo y el runtime mezcla a 60, así que casi siempre junta dos iguales y no se nota. Se quitó del launcher. | Descartada |
 | 10 | **Pantalla ancha de SF1**: la partida quedaba en 4:3. | A su `game.toml` le faltaba la configuración que ya tenían SF2 y SF3, y el renderer manchaba 16 líneas arriba y abajo (arreglado en `patches/psxrecomp`). Probado solo en la primera misión; falta recorrer más niveles por si aparecen objetos tarde en los bordes. | Por probar |
+
+## Después — Linux, Steam Deck y Big Picture
+
+Estaban en la v0.6.0; no alcanzaron a entrar.
+
+| # | Qué | Notas | Estado |
+|---|---|---|---|
+| 1 | **Linux y Steam Deck** | Primero probar el zip de Windows con Proton desde RecompLauncher (que compile con `--prepare` y que juegue); si anda, declararlo y listo. Build nativo de Linux después: el runtime ya usa SDL3, pero el launcher y el instalador tienen partes solo de Windows (`CreateProcess`, `mklink /J`, toolchain de Windows). | Pendiente |
+| 2 | **Big Picture**: con `RECOMPLAUNCHER_MODE=bigpicture` el juego abre en pantalla completa y con los controles de mando. | Complementa la Steam Deck. | Pendiente |
 
 ## Después — versus online
 
