@@ -7,7 +7,7 @@
 #      Nunca SCPH*: esos salen de la BIOS de Sony.
 #   3. Fuente de SDL3 (versión fijada por psxrecomp) para el launcher
 #   4. Launcher (launcher/build/SyphonFilterCollection.exe)
-#   5. tools/package_release.sh -> dist/SyphonFilterCollection-vX.Y.Z-windows-x64.zip (+ .sha256)
+#   5. tools/package_release.sh -> dist/SyphonFilterCollection-vX.Y.Z-windows-x64.zip
 #
 # Requiere MSYS2 MINGW64 en C:\msys64 con gcc, cmake, ninja y python (ver tools/mingw.sh).
 set -euo pipefail
@@ -39,5 +39,4 @@ echo "== 5. paquete"
 bash tools/package_release.sh
 VERSION="$(tr -d ' \r\n' < VERSION)"
 ZIP="dist/SyphonFilterCollection-v$VERSION-windows-x64.zip"
-(cd dist && sha256sum "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")
-cat "$ZIP.sha256"
+sha256sum "$ZIP"   # solo al log: GitHub publica el de cada archivo del release

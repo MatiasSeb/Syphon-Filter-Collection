@@ -1,8 +1,9 @@
 # Arma el zip del release y lo publica en GitHub.
 #
-#   - En cada push a main y en cada PR: compila y deja el zip como artifact (para probar).
-#   - Al subir un tag vX.Y.Z (igual a VERSION): además publica el release con el zip, su
-#     .sha256 y como notas la sección "## vX.Y.Z" de CHANGELOG.md (+ la línea de instalación
+#   - En cada PR: compila y deja el zip como artifact 7 días (para probar). El merge a main
+#     no recompila: ya se probó en el PR y el tag vuelve a compilar todo.
+#   - Al subir un tag vX.Y.Z (igual a VERSION): además publica el release con el zip y
+#     como notas la sección "## vX.Y.Z" de CHANGELOG.md (+ la línea de instalación
 #     de tools/release/NOTAS_RELEASE.md). Igual que en Killer Instinct.
 #
 # El zip no trae nada de los discos ni BIOS de Sony: el jugador genera y compila en su PC
@@ -11,13 +12,17 @@ name: release
 
 on:
   push:
-    branches: [main]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Otro push al mismo PR cancela la corrida anterior; un tag o main nunca se cancela.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   windows:
@@ -60,9 +65,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SyphonFilterCollection-windows-x64
-          path: |
-            dist/*.zip
-            dist/*.zip.sha256
+          path: dist/*.zip
+          retention-days: 7
 
       - name: Publicar el release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -76,8 +80,8 @@ jobs:
           title="Syphon Filter Collection ${GITHUB_REF_NAME}"
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             # Ya existía (p. ej. un borrador): se actualiza y se publica.
-            gh release upload "${GITHUB_REF_NAME}" "$zip" "$zip.sha256" --clobber
+            gh release upload "${GITHUB_REF_NAME}" "$zip" --clobber
             gh release edit "${GITHUB_REF_NAME}" --title "$title" --notes-file notes.md --draft=false --latest
           else
-            gh release create "${GITHUB_REF_NAME}" "$zip" "$zip.sha256" --title "$title" --notes-file notes.md
+            gh release create "${GITHUB_REF_NAME}" "$zip" --title "$title" --notes-file notes.md
           fi

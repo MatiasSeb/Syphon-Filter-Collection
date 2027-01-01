@@ -80,12 +80,12 @@ issue. No adjuntes discos, BIOS ni partes de los juegos.
    el mismo número en `VERSION`.
 2. Subir el tag: `git tag v<versión> && git push origin v<versión>`.
 3. GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)) compila
-   todo desde cero con `tools/build_release.sh`, arma el zip con su `.sha256` y **publica el
+   todo desde cero con `tools/build_release.sh`, arma el zip y **publica el
    release** con esa sección del changelog como notas. Sin sección, no se publica.
 
 En local, lo mismo: `bash tools/build_release.sh` → `dist/SyphonFilterCollection-v<versión>-windows-x64.zip`
-(el empaquetado revisa que no vaya nada de Sony ni rutas locales). Cada push a `main` también
-deja el zip como *artifact* del workflow, para probarlo antes de publicar.
+(el empaquetado revisa que no vaya nada de Sony ni rutas locales). Cada PR
+deja el zip como *artifact* del workflow por 7 días, para probarlo antes de publicar.
 
 ## Cómo armarlo (desarrollo)
 
