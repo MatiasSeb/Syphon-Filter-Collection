@@ -4,7 +4,7 @@ Cada versión tiene su sección `## vX.Y.Z`. Al subir el tag, el texto de esa se
 
 Each version has its own `## vX.Y.Z` section, used as the Release notes when the tag is pushed.
 
-## Sin publicar
+## v0.6.0 — 2027-01-01
 
 ### Añadido
 - **Discos en `.chd`, y `.bin`/`.img` sin `.cue`**: además de `.cue/.bin`, el launcher y RecompLauncher aceptan estos formatos. Un `.iso` no sirve, porque pierde el audio y los videos del disco.
